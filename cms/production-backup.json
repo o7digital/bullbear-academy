@@ -1,9 +1,0 @@
-{
-  "saved_at": "2026-12-02T19:52:46.993022-06:00",
-  "production_deployment": "dpl_8T4y6kt6pu2gEorRun93jacNJNyg",
-  "production_url": "https://bullbear-academy-preview.vercel.app",
-  "deployment_url": "https://bullbear-academy-preview-nybag474e-olivier-steineur.vercel.app",
-  "commit": "edea9b174af496407ec5b618863a5ab2c1fb3738",
-  "backup_branch": "main",
-  "backup_tag": "backup/production-2026-12-02"
-}
