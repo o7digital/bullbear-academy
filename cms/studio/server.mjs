@@ -6,6 +6,9 @@ import {Readable} from 'node:stream';
 import Stripe from 'stripe';
 import {translateSpanish} from './translations.mjs';
 import {sections,locales,hashSource,assertReady,validateRecord,validateStripePrice,textFields} from './content.mjs';
+import {previewPath,assetPath,annotatePreview,previewDocument,proxyCss} from './preview.mjs';
+import {createSeoAccess} from './seo-access.mjs';
+import {saveSeo,seoSections} from './seo.mjs';
 
 const env=process.env;
 const production=env.NODE_ENV==='production';
@@ -13,6 +16,8 @@ const cms=(env.DIRECTUS_URL||'').replace(/\/$/,'');
 const origin=env.STUDIO_ORIGIN||'http://localhost:3000';
 const website=env.STUDIO_PREVIEW_URL||'https://bullbear-academy-preview-git-dev-olivier-steineur.vercel.app';
 const secret=env.STUDIO_SESSION_SECRET;
+const seoAccess=createSeoAccess({passwordHash:env.SEO_PASSWORD_HASH});
+const seoEmails=(env.SEO_SUPERUSER_EMAIL||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
 if(!secret||secret.length<32)throw new Error('STUDIO_SESSION_SECRET must contain at least 32 characters.');
 const encryptionKey=createHash('sha256').update(secret).digest();
 const stripe=env.STRIPE_SECRET_KEY?new Stripe(env.STRIPE_SECRET_KEY):null;
@@ -34,6 +39,21 @@ async function saveRecord(input,current,token){let row;try{row=validateRecord(in
  if(changed){const fields=row.kind==='course'?[...textFields,'duration','category']:textFields;const sources=fields.map(key=>({key,value:row[key]||''}));const translated=await translateSpanish(sources,{key:env.OPENAI_API_KEY,model:env.TRANSLATION_MODEL||'gpt-5.4-mini'});row.translations=translated;row.source_hash=hashSource(row);}
  assertReady(row);
  return directus('/items/academy_content'+(current?'/'+encodeURIComponent(row.id):''),token,current?'PATCH':'POST',row);
+}
+async function seoStatus(auth){const user=await directus('/users/me?fields=id,email',auth.token);auth.userId=user.id;return seoAccess.status(auth,seoEmails.includes(user.email?.toLowerCase()));}
+async function siteFetch(path){const response=await fetch(new URL(path,website),{redirect:'error',signal:AbortSignal.timeout(30000)});if(!response.ok)throw fail('La página de vista previa todavía no está disponible. Vuelve a intentar.',502);return response;}
+async function preview(req,res,url,auth){
+ const page=previewPath(url.searchParams.get('page'));
+ const [response,records]=await Promise.all([siteFetch(page),directus('/items/academy_content?limit=-1&sort=sort,id',auth.token)]);
+ const section=sections.find(s=>s[2].split('#')[0]===page)?.[0]||'cursos';
+ const texts=records.filter(r=>r.kind==='text').flatMap(r=>[...new Set([r.key,r.value])].filter(Boolean).map(value=>({value,section:r.section,target:{collection:'academy_content',id:r.id,field:'value'}})));
+ for(const row of records.filter(r=>r.kind!=='text'))for(const field of ['title','body','duration','mentor','category'])if(row[field])texts.push({value:row[field],section:row.section,target:{collection:'academy_content',id:row.id,field}});
+ const images=records.filter(r=>r.image?.startsWith('/')).map(r=>({src:r.image,section:r.section,collection:'academy_content',id:r.id}));
+ const html=annotatePreview(await response.text(),{texts,images,initialSection:section});
+ res.setHeader('X-Frame-Options','SAMEORIGIN');
+ res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-ancestors 'self'; base-uri "+new URL(website).origin+"; sandbox allow-same-origin");
+ res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+ res.end(previewDocument({html,page},page,website,{assetOrigin:origin}));
 }
 async function checkout(req,res){limit(req,'checkout',15);if(req.headers.origin!==new URL(website).origin)throw fail('Origen no permitido.',403);if(!allowCheckout)throw fail('Los pagos de prueba todavía no están habilitados. Contacta con la academia.',503);const input=await body(req);if(Object.keys(input).some(k=>!['course','locale','return_path'].includes(k)))throw fail('Solicitud inválida.');if(typeof input.course!=='string'||!/^[\w-]{1,200}$/.test(input.course))throw fail('Curso inválido.');
  const row=await directus('/items/academy_content/'+encodeURIComponent(input.course),env.STUDIO_CONTENT_TOKEN);
@@ -67,11 +87,36 @@ const server=createServer(async(req,res)=>{try{
  if(path==='/commerce/checkout'&&req.method==='POST')return await checkout(req,res);
  if(path==='/commerce/webhook'&&req.method==='POST')return await webhook(req,res);
  if(path.startsWith('/api/')&&req.method!=='GET'&&req.headers.origin!==origin)throw fail('Origen no permitido.',403);
- if(path==='/api/login'&&req.method==='POST'){limit(req,'login',8);const input=await body(req);const response=await fetch(cms+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:input.email,password:input.password,mode:'json'}),signal:AbortSignal.timeout(15000)});if(!response.ok)throw fail('Revisa tu correo y contraseña.',401);const{data}=await response.json();const me=await directus('/users/me?fields=id,email,first_name,last_name',data.access_token);cookie(res,{token:data.access_token,refresh:data.refresh_token,expires:Date.now()+data.expires,until:Date.now()+28800000});return json(res,200,{user:me});}
+ if(path==='/api/login'&&req.method==='POST'){limit(req,'login',8);const input=await body(req);const response=await fetch(cms+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:input.email,password:input.password,mode:'json'}),signal:AbortSignal.timeout(15000)});if(!response.ok)throw fail('Revisa tu correo y contraseña.',401);const{data}=await response.json();const me=await directus('/users/me?fields=id,email,first_name,last_name',data.access_token);cookie(res,{token:data.access_token,refresh:data.refresh_token,userId:me.id,sessionId:randomUUID(),expires:Date.now()+data.expires,until:Date.now()+28800000});return json(res,200,{user:me});}
  if(path.startsWith('/api/')){
-  const auth=await session(req,res);limit(req,'api',120);
-  if(path==='/api/session'&&req.method==='GET'){const user=await directus('/users/me?fields=id,email,first_name,last_name',auth.token);return json(res,200,{user,sections,locales,preview:website,payments:{configured:Boolean(stripe&&env.STRIPE_WEBHOOK_SECRET),enabled:Boolean(allowCheckout),mode:'test'},translation:Boolean(env.OPENAI_API_KEY)});}
-  if(path==='/api/logout'&&req.method==='POST'){await fetch(cms+'/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:auth.refresh})}).catch(()=>{});cookie(res,null);return json(res,200,{ok:true});}
+  const auth=await session(req,res);const isAsset=path==='/api/preview-asset'||path.startsWith('/api/asset/');limit(req,isAsset?'asset':'api',isAsset?600:120);
+  if(path==='/api/session'&&req.method==='GET'){const user=await directus('/users/me?fields=id,email,first_name,last_name',auth.token);return json(res,200,{user,sections,locales,preview:website,seoAccess:seoAccess.status(auth,seoEmails.includes(user.email?.toLowerCase())),payments:{configured:Boolean(stripe&&env.STRIPE_WEBHOOK_SECRET),enabled:Boolean(allowCheckout),mode:'test'},translation:Boolean(env.OPENAI_API_KEY)});}
+  if(path==='/api/logout'&&req.method==='POST'){seoAccess.lock(auth);await fetch(cms+'/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:auth.refresh})}).catch(()=>{});cookie(res,null);return json(res,200,{ok:true});}
+  if(path==='/api/preview'&&req.method==='GET')return await preview(req,res,url,auth);
+  if(path==='/api/preview-asset'&&req.method==='GET'){
+   const asset=assetPath(url.searchParams.get('path')),response=await siteFetch(asset);
+   res.setHeader('Cache-Control','private, max-age=300');
+   if(asset.endsWith('.css')){res.writeHead(200,{'Content-Type':'text/css; charset=utf-8'});return res.end(proxyCss(await response.text(),asset,website,origin));}
+   res.setHeader('Content-Type',response.headers.get('content-type')||'application/octet-stream');return Readable.fromWeb(response.body).pipe(res);
+  }
+  if(path.startsWith('/api/seo')){
+   let status=await seoStatus(auth);
+   if(path==='/api/seo/status'&&req.method==='GET')return json(res,200,status);
+   if(path==='/api/seo/unlock'&&req.method==='POST'){const input=await body(req);status=await seoAccess.unlock(auth,input.password,{eligible:status.eligible,ip:req.socket.remoteAddress});cookie(res,auth);return json(res,200,status);}
+   if(path==='/api/seo/lock'&&req.method==='POST'){seoAccess.lock(auth);cookie(res,auth);return json(res,200,await seoStatus(auth));}
+   if(!status.unlocked)throw fail('Desbloquea los ajustes con tu contraseña de superusuario SEO.',403);
+   if(path==='/api/seo'&&req.method==='GET')return json(res,200,{data:await directus('/items/academy_seo?limit=-1',auth.token),sections:seoSections});
+   if(path==='/api/seo'&&req.method==='POST'){
+    const input=await body(req);const data=await serialize(async()=>{
+     if(!(await seoStatus(auth)).unlocked)throw fail('El acceso SEO expiró. Vuelve a desbloquearlo.',403);
+     const rows=await directus('/items/academy_seo?limit=-1',auth.token),current=rows.find(r=>r.section===input.section);
+     let row;try{row=await saveSeo(input,current,sources=>translateSpanish(sources,{key:env.OPENAI_API_KEY,model:env.TRANSLATION_MODEL||'gpt-5.4-mini'}));}catch(error){throw fail(error.message,400);}
+     if(!(await seoStatus(auth)).unlocked)throw fail('El acceso SEO expiró. Vuelve a desbloquearlo.',403);
+     return directus('/items/academy_seo'+(current?'/'+current.id:''),auth.token,current?'PATCH':'POST',row);
+    });return json(res,200,{data});
+   }
+   throw fail('Ruta no encontrada.',404);
+  }
   if(path==='/api/content'&&req.method==='GET')return json(res,200,{data:await directus('/items/academy_content?limit=-1&sort=sort,id',auth.token)});
   if(path==='/api/orders'&&req.method==='GET')return json(res,200,{data:await directus('/items/academy_orders?limit=100&sort=-id',auth.token)});
   const match=path.match(/^\/api\/content\/([\w-]{1,200})$/);

@@ -17,7 +17,7 @@ const embed=youtube?`https://www.youtube-nocookie.com/embed/${video}?mute=1&loop
 ---
 {video&&<section id="video-trading-club" class="home-video-section section-pad wrap" aria-label={title}>
  <div class="section-label"><span>BULL & BEAR ACADEMY</span><span>{t('Trading Club')}</span></div>
- <div class="home-video-frame">
+ <div class="home-video-frame" data-studio-video={JSON.stringify({collection:"academy_content",id})}>
   {youtube?<><img class="home-video-poster" src={poster} alt="" loading="lazy"/><iframe data-academy-video data-embed={embed} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><noscript><a href={`https://www.youtube.com/watch?v=${video}`} target="_blank" rel="noopener noreferrer">▶ {title}</a></noscript></>:details?.type==='file'?<video data-academy-video controls muted loop playsinline preload="metadata" poster={poster}><source src={video}/><a href={video}>{title}</a></video>:<VideoMedia value={video} title={title} poster={poster}/>}
  </div>
 </section>}

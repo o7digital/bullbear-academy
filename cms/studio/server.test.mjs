@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
 import {setTimeout as pause} from 'node:timers/promises';
 import Stripe from 'stripe';
+import {hashSeoPassword} from './seo-access.mjs';
 
 test('Studio protects content and files; signed Stripe events update a single order',async t=>{
  const orders=new Map();const adminToken='fixture-directus-access-private';
@@ -13,6 +14,7 @@ test('Studio protects content and files; signed Stripe events update a single or
   else if(req.headers.authorization!=='Bearer '+adminToken&&req.headers.authorization!=='Bearer fixture-commerce-private'){res.writeHead(401);return res.end('{}');}
   else if(req.url.startsWith('/users/me'))data={id:'editor',email:'editor@example.com',first_name:'Editor'};
   else if(req.url.startsWith('/items/academy_content'))data=[];
+  else if(req.url.startsWith('/items/academy_seo'))data=[];
   else if(req.url.startsWith('/items/academy_orders')){
    if(req.method==='GET'){data=orders.get(req.url.split('/').at(-1));if(!data){res.writeHead(404);return res.end('{}');}}
    else {const id=input.id||req.url.split('/').at(-1);data={...orders.get(id),...input};orders.set(id,data);}
@@ -21,7 +23,7 @@ test('Studio protects content and files; signed Stripe events update a single or
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({data}));
  });await new Promise(r=>cms.listen(0,'127.0.0.1',r));t.after(()=>cms.close());
  const reservation=createServer();await new Promise(r=>reservation.listen(0,'127.0.0.1',r));const port=reservation.address().port;await new Promise(r=>reservation.close(r));const origin='http://127.0.0.1:'+port;
- const child=spawn(process.execPath,['server.mjs'],{cwd:import.meta.dirname,env:{...process.env,PORT:String(port),NODE_ENV:'test',DIRECTUS_URL:'http://127.0.0.1:'+cms.address().port,STUDIO_ORIGIN:origin,STUDIO_PREVIEW_URL:'https://academy-dev.example.com',STUDIO_SESSION_SECRET:'fixture-studio-session-secret-32-characters',STUDIO_CONTENT_TOKEN:'fixture-commerce-private',STRIPE_SECRET_KEY:'sk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture',STRIPE_CHECKOUT_ENABLED:'false'},stdio:'ignore'});t.after(()=>child.kill());
+ const child=spawn(process.execPath,['server.mjs'],{cwd:import.meta.dirname,env:{...process.env,PORT:String(port),NODE_ENV:'test',DIRECTUS_URL:'http://127.0.0.1:'+cms.address().port,STUDIO_ORIGIN:origin,STUDIO_PREVIEW_URL:'https://academy-dev.example.com',STUDIO_SESSION_SECRET:'fixture-studio-session-secret-32-characters',STUDIO_CONTENT_TOKEN:'fixture-commerce-private',SEO_SUPERUSER_EMAIL:'editor@example.com',SEO_PASSWORD_HASH:await hashSeoPassword('fixture-separate-seo-password'),STRIPE_SECRET_KEY:'sk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture',STRIPE_CHECKOUT_ENABLED:'false'},stdio:'ignore'});t.after(()=>child.kill());
  for(let attempt=0;attempt<100;attempt++){try{if((await fetch(origin+'/health')).ok)break;}catch{}await pause(30);}
  const post=(path,data,headers={})=>fetch(origin+path,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,...headers},body:JSON.stringify(data)});
  assert.equal((await fetch(origin+'/api/content')).status,401);
@@ -31,6 +33,16 @@ test('Studio protects content and files; signed Stripe events update a single or
  const cookie=login.headers.get('set-cookie').split(';')[0];assert.match(login.headers.get('set-cookie'),/HttpOnly/);assert.match(login.headers.get('set-cookie'),/SameSite=Strict/);assert.ok(!cookie.includes(adminToken));assert.ok(!(await login.text()).includes(adminToken));
  const session=await fetch(origin+'/api/session',{headers:{Cookie:cookie}});assert.equal(session.status,200);const text=await session.text();assert.ok(!text.includes('private'));assert.equal((await fetch(origin+'/api/content',{headers:{Cookie:cookie}})).status,200);
  assert.equal((await fetch(origin+'/api/content',{headers:{Cookie:cookie.replace(/.$/,'!')}})).status,401);
+ assert.equal((await fetch(origin+'/api/preview?page=/',{headers:{}})).status,401);
+ assert.equal((await fetch(origin+'/api/preview?page=https://attacker.example/',{headers:{Cookie:cookie}})).status,400);
+ assert.equal((await fetch(origin+'/api/seo',{headers:{Cookie:cookie}})).status,403);
+ assert.equal((await post('/api/seo',{section:'inicio',title:'Bypass',body:'Bypass'},{Cookie:cookie})).status,403);
+ assert.equal((await post('/api/seo/unlock',{password:'wrong'},{Cookie:cookie})).status,403);
+ const unlock=await post('/api/seo/unlock',{password:'fixture-separate-seo-password'},{Cookie:cookie});assert.equal(unlock.status,200);
+ const seoCookie=unlock.headers.get('set-cookie').split(';')[0];assert.equal((await fetch(origin+'/api/seo',{headers:{Cookie:seoCookie}})).status,200);
+ assert.equal((await fetch(origin+'/api/seo',{headers:{Cookie:cookie}})).status,403);
+ assert.equal((await post('/api/seo/lock',{}, {Cookie:seoCookie})).status,200);
+ assert.equal((await fetch(origin+'/api/seo',{headers:{Cookie:seoCookie}})).status,403);
  assert.equal((await post('/api/publish',{}, {Cookie:cookie,Origin:'https://attacker.example'})).status,403);
  assert.equal((await fetch(origin+'/server.mjs')).status,404);
  assert.equal((await fetch(origin+'/commerce/status')).status,200);

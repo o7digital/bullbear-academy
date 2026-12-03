@@ -1,0 +1,23 @@
+export function createSeoUI({api,esc,head,toast}){
+ let rows=[],sections=[],selected='inicio',dirty=false,epoch=0;
+ const $=s=>document.querySelector(s);
+ async function render(){
+  const generation=++epoch;$('#main').innerHTML=head('SEO · Superusuario','Ajustes protegidos de los títulos y las descripciones para buscadores.')+'<p role="status">Comprobando el acceso SEO…</p>';
+  try{const status=await api('seo/status');if(generation!==epoch)return;
+   if(!status.unlocked){$('#main').innerHTML=head('SEO · Superusuario','Zona roja. Acceso protegido por una contraseña SEO independiente.')+`<section class="seo-access-panel" data-editing-kind="seo"><h2>Desbloquear ajustes SEO</h2><p>${status.eligible?'Solo tu cuenta de superusuario puede abrir esta zona. El acceso se cierra a los 15 minutos.':'Tu cuenta no tiene acceso de superusuario SEO.'}</p>${status.eligible&&status.configured?'<form id="seo-unlock"><label>Contraseña de superusuario SEO<input name="password" type="password" autocomplete="current-password" required></label><button class="button" data-editing-kind="seo">Desbloquear SEO</button><p class="form-error" role="alert"></p></form>':!status.configured?'<p>El acceso SEO todavía no está configurado.</p>':''}</section>`;
+    $('#seo-unlock')?.addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;button.disabled=true;try{await api('seo/unlock','POST',{password:new FormData(event.target).get('password')});event.target.reset();await render();}catch(e){event.target.querySelector('.form-error').textContent=e.message;}finally{button.disabled=false;}});return;
+   }
+   const result=await api('seo');if(generation!==epoch)return;rows=result.data;sections=result.sections;draw();
+  }catch(e){if(generation===epoch)$('#main').innerHTML=head('SEO · Superusuario','Acceso protegido.')+`<p role="alert">${esc(e.message)}</p>`;}
+ }
+ function draw(){
+  dirty=false;const row=rows.find(r=>r.section===selected);
+  $('#main').innerHTML=head('SEO · Superusuario','Edita en español. Guardar prepara las siete traducciones; publicar actualiza el sitio.')+`<section class="seo-access-panel" data-editing-kind="seo"><div class="seo-session"><strong>Acceso SEO desbloqueado · 15 minutos</strong><button class="button" id="seo-lock">Bloquear SEO</button></div><form id="seo-form"><label>Página<select id="seo-section">${sections.map(([id,title])=>`<option value="${id}" ${id===selected?'selected':''}>${esc(title)}</option>`).join('')}</select></label><label>Título SEO<input name="title" maxlength="200" required value="${esc(row?.title||'')}" placeholder="Bull & Bear Academy — Formación con criterio"></label><small>Referencia: entre 30 y 60 caracteres. <span id="seo-title-count"></span></small><label>Descripción para buscadores<textarea name="body" maxlength="500" required rows="4" placeholder="Describe el contenido de esta página.">${esc(row?.body||'')}</textarea></label><small>Referencia: entre 120 y 160 caracteres. <span id="seo-body-count"></span></small><div class="seo-search-preview"><span>Bull & Bear Academy</span><h3 id="seo-preview-title"></h3><p id="seo-preview-body"></p></div><p class="form-error" id="seo-error" role="alert"></p><button class="button" data-editing-kind="seo" type="submit">Guardar y traducir SEO</button><p>La versión de validación conserva noindex. Estos ajustes se aplican a la página seleccionada en los ocho idiomas.</p></form></section>`;
+  const preview=()=>{for(const key of ['title','body']){const value=$(`[name=${key}]`).value;$('#seo-'+key+'-count').textContent=value.length+' caracteres';$('#seo-preview-'+key).textContent=value;}};preview();
+  $('#seo-form').addEventListener('input',()=>{dirty=true;preview();});
+  $('#seo-section').onchange=event=>{if(dirty&&!confirm('¿Descartar los cambios SEO sin guardar?')){event.target.value=selected;return;}selected=event.target.value;draw();};
+  $('#seo-lock').onclick=async()=>{if(dirty&&!confirm('¿Descartar los cambios SEO y bloquear?'))return;await api('seo/lock','POST',{});dirty=false;render();};
+  $('#seo-form').onsubmit=async event=>{event.preventDefault();const button=event.submitter;button.disabled=true;button.textContent='Traduciendo y guardando…';$('#seo-error').textContent='';try{const {data}=await api('seo','POST',{section:selected,...Object.fromEntries(new FormData(event.target))});const i=rows.findIndex(r=>r.section===selected);if(i<0)rows.push(data);else rows[i]=data;dirty=false;toast('SEO guardado y traducido. Publica en dev para actualizar el sitio.');}catch(e){$('#seo-error').textContent=e.message;}finally{button.disabled=false;button.textContent='Guardar y traducir SEO';}};
+ }
+ return {render,hasChanges:()=>dirty,destroy(){epoch++;dirty=false;}};
+}

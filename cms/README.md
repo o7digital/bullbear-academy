@@ -4,6 +4,16 @@ Site de validation : https://bullbear-academy-dev.vercel.app. Studio éditorial 
 
 ## Connexion et édition
 
+Le Studio s’ouvre sur **Editor visual · WYSIWYG**. Choisir une page ou une fiche de cours, puis modifier directement le texte dans son design réel. Les vues ordinateur, tablette et mobile et le bouton de vue préalable permettent de contrôler le résultat. Les liens et formulaires du site sont inactifs dans le canevas. Les changements non enregistrés sont signalés avant de quitter.
+
+- **Vert** : titres et textes éditables. **Guardar y traducir** enregistre les changements avec les sept traductions.
+- **Bleu** : photos, couvertures et vidéos. Cliquer sur un média pour remplacer la photo ou ouvrir l’éditeur de vidéo. La bibliothèque reste accessible dans Fotos y galería et Videos.
+- **Rouge** : **SEO · Superusuario**. Le compte autorisé par `SEO_SUPERUSER_EMAIL` doit fournir le mot de passe SEO distinct. Seul son hash scrypt est conservé dans `SEO_PASSWORD_HASH`. Le déverrouillage expire après 15 minutes et reste lié à la session ; les contrôles s’appliquent à chaque lecture et écriture du serveur.
+
+Les titres SEO et méta descriptions des pages sont conservés dans `academy_seo`, avec leurs sept traductions. Le rôle éditorial ne dispose d’aucune permission sur cette collection ; le compte de build la lit. Exécuter `provision-seo.mjs` avec le jeton administrateur du CMS Bull Academy pour créer la collection et cette permission sans modifier le contenu existant. Les secrets ne doivent pas être ajoutés au dépôt. Le site de validation conserve `noindex,nofollow`.
+
+Après l’enregistrement, **Publicar en dev** lance la mise à jour du site de validation. Le canevas affiche immédiatement les valeurs enregistrées, même avant la fin de cette publication. Le canevas est un document isolé et sans scripts du site, servi par le Studio ; les URL de page et de ressources sont limitées au site configuré.
+
 Le compte initial utilise `ADMIN_EMAIL` du service Railway `directus`. Son mot de passe aléatoire est conservé uniquement dans `ADMIN_PASSWORD` de ce service. Récupérer les valeurs dans Railway, puis changer le mot de passe du profil Directus. Aucun identifiant d'un autre client n'est réutilisé. Un rôle `Bull Academy editor` permet de créer un compte client distinct, avec lecture/écriture des contenus et médias et lecture des commandes, sans accès à la configuration des services. L'adresse réelle du client doit être utilisée lors de sa création.
 
 Les rubriques suivent le site : Inicio, Nosotros, Trading Club, Videos, Webinars, Guerra de Traders, Eventos, Cursos y tienda, Mentores, Contacto, Preguntas frecuentes, Privacidad et Textos generales e idiomas. Les textes du design, les descriptions officielles et les médias apparaissent dans leurs rubriques. Le logo est dans les réglages et l'image principale dans Inicio. Les cours et événements supplémentaires peuvent être créés dans leurs rubriques ; les nouvelles fiches sont des brouillons. L'archivage retire une fiche du prochain build.

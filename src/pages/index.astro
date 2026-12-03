@@ -19,7 +19,7 @@ const heroImage=records.find(row=>row.id==='site-hero')?.image||'/assets/hero.we
       <a class="button button-light" href={localizePath("/tienda/", lang)}>{t("Encuentra tu programa")} <span>↗</span></a>
       <div class="hero-footnote"><span class="tiny-star">✳</span> {t("Conocimiento. Disciplina. Perspectiva.")}</div>
      </div>
-     <figure class="hero-art"><img src={heroImage} alt={t("Esculturas de un toro y un oso en bronce, frente a frente en una galería de piedra")} width="1536" height="1024" fetchpriority="high"/><div class="art-shade"></div><figcaption><span>{t("EL EQUILIBRIO EMPIEZA EN TI.")}</span><span>{t("CONOCIMIENTO EN MOVIMIENTO")}</span></figcaption></figure>
+     <figure class="hero-art"><img data-studio-image={JSON.stringify({collection:"academy_content",id:"site-hero"})} src={heroImage} alt={t("Esculturas de un toro y un oso en bronce, frente a frente en una galería de piedra")} width="1536" height="1024" fetchpriority="high"/><div class="art-shade"></div><figcaption><span>{t("EL EQUILIBRIO EMPIEZA EN TI.")}</span><span>{t("CONOCIMIENTO EN MOVIMIENTO")}</span></figcaption></figure>
      <div class="hero-side-label">{t("MÉXICO · UNA VISIÓN GLOBAL")}</div>
     </section>
     <div class="hero-baseline wrap"><div><span class="small-index">01 /</span> {t("Formación en vivo y online")}</div><div><span class="small-index">02 /</span> {t("Acompañamiento personal")}</div><div><span class="small-index">03 /</span> {t("Del fundamento a la práctica")}</div><a href="#formacion" aria-label={t("Explorar la academia")}>{t("EXPLORAR")} <span>↓</span></a></div>
