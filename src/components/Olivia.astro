@@ -5,7 +5,7 @@ import '../styles/olivia.css';
 const lang = getLocale(Astro.url.pathname);
 const copy = oliviaCopy[lang];
 ---
-<div class="olivia-widget" data-olivia data-language={lang} data-copy={JSON.stringify(oliviaCopy)}>
+<div class="olivia-widget" data-olivia data-version="3.6.0" data-availability="checking" data-language={lang} data-copy={JSON.stringify(oliviaCopy)}>
   <dialog id="olivia-panel" class="olivia-panel" aria-labelledby="olivia-title" lang={languageTags[lang]}>
     <header class="olivia-head">
       <div class="olivia-heading">
@@ -14,7 +14,7 @@ const copy = oliviaCopy[lang];
         <button class="olivia-close" type="button" data-olivia-close aria-label={copy.close}>×</button>
       </div>
       <div class="olivia-toolbar">
-        <span class="olivia-presence"><i aria-hidden="true"></i><span data-olivia-text="available">{copy.available}</span></span>
+        <span class="olivia-presence"><i aria-hidden="true"></i><span data-olivia-availability>{copy.checking}</span></span>
       </div>
     </header>
     <div class="olivia-log" data-olivia-log role="log" aria-live="polite" aria-relevant="additions text">

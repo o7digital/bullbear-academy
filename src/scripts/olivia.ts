@@ -8,7 +8,7 @@ type Session = { visitorId: string; consent: boolean; consentAt: string; open: b
 const emptyLead = (): Lead => ({ firstName: '', lastName: '', email: '', phone: '', details: '' });
 const root = document.querySelector<HTMLElement>('[data-olivia]');
 if (root) {
-  const api = 'https://olivia-ai.o7digital.com';
+  const api = 'https://olivia.o7digitalgroup.com/bullbear-preview';
   const clientCode = 'bullbear';
   const storageKey = 'bullbear:olivia:3.5';
   const siteLanguage = root.dataset.language as Locale;
@@ -51,10 +51,21 @@ if (root) {
   let polling = false;
   let identity = '';
   let identityExpires = 0;
-  let inactivityTimer: number;
   let activeRequest: AbortController | undefined;
   let recognition: any;
   let feedbackKey = '';
+  function presence(state: 'online' | 'offline' | 'checking') {
+    root!.dataset.availability = state;
+    const label=root!.querySelector<HTMLElement>('[data-olivia-availability]');
+    if(label)label.textContent=copy[state];
+  }
+  async function checkPresence() {
+    try { const response=await fetch(api+'/health',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});const result=await response.json();presence(response.ok&&result.available===true&&result.version==='3.6.0'?'online':'offline'); }
+    catch { presence('offline'); }
+  }
+  void checkPresence();
+  const availabilityTimer=window.setInterval(()=>{if(!document.hidden)void checkPresence();},60000);
+  window.addEventListener('pagehide',()=>clearInterval(availabilityTimer));
   function save() { try { sessionStorage.setItem(storageKey, JSON.stringify(session)); } catch { /* Keep chat usable without storage. */ } }
   function status(key = '', error = false) {
     feedbackKey = key;
@@ -65,7 +76,7 @@ if (root) {
     const article = document.createElement('article');
     article.className = 'olivia-message'; article.dataset.role = message.role;
     const author = document.createElement('b'); author.textContent = message.role === 'user' ? copy.you : 'Charly';
-    const paragraph = document.createElement('p');
+    const paragraph = document.createElement('p'); paragraph.dir = 'auto';
     // Format only explicit bold and HTTP(S) links; model output never becomes HTML.
     const pattern = /\[[^\]\n]+\]\(https?:\/\/[^\s<>"\)]+\)|https?:\/\/[^\s<>"\]\)]+|\*\*[^*\n]+\*\*/g;
     let end = 0;
@@ -140,10 +151,10 @@ if (root) {
     log.append(leadForm);
   }
   function controls() {
-    send.disabled = busy || leadBusy || !session.consent;
+    send.disabled = busy || leadBusy;
     reset.disabled = busy || leadBusy; input.readOnly = busy || leadBusy;
     mic.disabled = busy || leadBusy || !session.consent;
-    suggestions.forEach(button => button.disabled = busy || leadBusy || !session.consent);
+    suggestions.forEach(button => button.disabled = busy || leadBusy);
     const leadSubmit = log.querySelector<HTMLButtonElement>('[data-olivia-lead] [type="submit"]');
     if (leadSubmit) leadSubmit.disabled = busy || leadBusy || !session.consent;
     form.setAttribute('aria-busy', String(busy || leadBusy));
@@ -196,7 +207,7 @@ if (root) {
   async function identify() {
     if (identity && Date.now() < identityExpires) return;
     const data = await request('/api/widget/identity');
-    if (data.clientCode !== clientCode || typeof data.identity !== 'string') throw new Error('Unexpected client');
+    if (data.clientCode !== clientCode || data.version !== '3.6.0' || typeof data.identity !== 'string') throw new Error('Unexpected client');
     identity = data.identity; identityExpires = Date.now() + 50 * 60 * 1000;
   }
   async function sync() {
@@ -219,22 +230,23 @@ if (root) {
   }
   form.addEventListener('submit', async event => {
     event.preventDefault(); const message = input.value.trim();
-    if (!message || busy || leadBusy || !session.consent) return;
+    if (!message || busy || leadBusy) return;
+    if (!session.consent) { status('consentRequired', true); consent.focus({ preventScroll: true }); return; }
     recognition?.stop(); busy = true; controls(); status('thinking'); contact.hidden = true;
-    const history = session.messages.map(({ role, content }) => ({ role: role === 'operator' ? 'assistant' : role, content })).slice(-12);
     session.draft = message; save(); append({ role: 'user', content: message }); input.value = '';
     const language = session.language;
-    const metadata = { language, pageUrl: location.href, pageTitle: document.title, pageContent: document.querySelector('main')?.textContent?.replace(/\s+/g, ' ').slice(0, 5000) || '', dataConsent: true, dataConsentAt: session.consentAt, consentVersion: 'bullbear-olivia-3.5-2026-10-28',
+    const metadata = { language, pageUrl: location.href, pageTitle: document.title, pageContent: document.querySelector('main')?.textContent?.replace(/\s+/g, ' ').slice(0, 5000) || '', dataConsent: true, dataConsentAt: session.consentAt, consentVersion: 'bullbear-charly-3.6-2026-12-04',
       academyInterest: session.interest, academyRequestSummary: session.summary, handoffStage: session.leadDismissed ? 'declined' : '' };
     const common = { clientCode, visitorId: session.visitorId, language, source: 'website', metadata };
     try {
       await identify();
-      const stored = await request('/api/widget/conversations', 'POST', { ...common, content: message });
+      const stored = await request('/api/widget/conversations', 'POST', { ...common, content: message }).catch(() => null);
       if (stored?.conversation?.status === 'manual') {
         session.messages.push({ role: 'user', content: message }); session.draft = ''; save(); status('manual'); return;
       }
-      const answer = await request('/api/olivia/chat', 'POST', { ...common, message, history });
-      if (answer.clientCode !== clientCode || answer.language !== language || !answer.model || typeof answer.reply !== 'string' || !answer.reply.trim()) throw new Error('Unexpected reply');
+      const answer = await request('/api/olivia/chat', 'POST', { ...common, message });
+      if (answer.clientCode !== clientCode || answer.version !== '3.6.0' || answer.language !== language || !answer.model || typeof answer.reply !== 'string' || !answer.reply.trim()) throw new Error('Unexpected reply');
+      presence('online');
       const previousSummary = session.summary;
       if (typeof answer.academyInterest === 'string') session.interest = answer.academyInterest;
       if (typeof answer.academyRequestSummary === 'string') session.summary = answer.academyRequestSummary;
@@ -254,7 +266,7 @@ if (root) {
       contact.hidden = true;
       await request('/api/widget/conversations', 'PATCH', { ...common, content: answer.reply, model: answer.model }).catch(() => {});
     } catch {
-      render(); input.value = message; status('error', true); contact.hidden = false;
+      presence('offline'); render(); input.value = message; status('error', true); contact.hidden = false;
     } finally { busy = false; controls(); if (panel.open) input.focus({ preventScroll: true }); }
   });
   const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -272,14 +284,7 @@ if (root) {
       try { recognition.start(); } catch { status('micError', true); }
     });
   }
-  const markActive = () => {
-    root!.dataset.idle = 'false';
-    const label = root!.querySelector<HTMLElement>('.olivia-presence span')!; label.textContent = copy.available;
-    window.clearTimeout(inactivityTimer);
-    inactivityTimer = window.setTimeout(() => { root!.dataset.idle = 'true'; label.textContent = copy.idle; }, 45000);
-  };
-  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(event => document.addEventListener(event, markActive, { passive: true }));
   const pollTimer = window.setInterval(sync, 8000);
-  window.addEventListener('pagehide', () => { activeRequest?.abort(); recognition?.stop(); window.clearInterval(pollTimer); window.clearTimeout(inactivityTimer); });
-  translate(); markActive(); save(); if (session.open) open();
+  window.addEventListener('pagehide', () => { activeRequest?.abort(); recognition?.stop(); window.clearInterval(pollTimer);  });
+  translate(); save(); if (session.open) open();
 }

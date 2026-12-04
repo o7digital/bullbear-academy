@@ -1,3 +1,4 @@
+import {chatStatus} from './chat-status';
 import type { Locale } from '../i18n/index';
 import { academyLeadCopy } from './academy-lead';
 
@@ -118,5 +119,5 @@ const translations: Record<Locale, readonly string[]> = {
 };
 
 export const oliviaCopy = Object.fromEntries(Object.entries(translations).map(([locale, values]) => [
-  locale, { ...Object.fromEntries(keys.map((key, index) => [key, values[index]])), ...academyLeadCopy[locale as Locale] },
-])) as Record<Locale, Record<typeof keys[number] | keyof typeof academyLeadCopy['es'], string>>;
+  locale, { ...Object.fromEntries(keys.map((key, index) => [key, values[index]])), ...academyLeadCopy[locale as Locale],...chatStatus[locale as Locale] },
+])) as Record<Locale, Record<typeof keys[number] | keyof typeof academyLeadCopy['es'] | keyof typeof chatStatus['es'], string>>;

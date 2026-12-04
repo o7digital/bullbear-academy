@@ -92,3 +92,5 @@
 .olivia-lead [data-lead-feedback]{color:#a13816;font-size:12px}
 .olivia-lead-receipt{margin:12px 0;border:1px solid #b6d6bd;border-radius:12px;background:#f0f8f1;padding:12px;color:#2e643b;font:12px/1.6 var(--sans)}
 @media(max-width:600px){.olivia-lead input:not([type=checkbox]),.olivia-lead textarea{font-size:16px}.olivia-lead{padding:12px}.olivia-lead-names{gap:8px}}
+
+.olivia-widget[data-availability=checking] :is(.olivia-presence i,.olivia-launcher-icon i){background:#b6a67d;box-shadow:none}.olivia-widget[data-availability=offline] :is(.olivia-presence i,.olivia-launcher-icon i){background:#a49d92;box-shadow:none}
