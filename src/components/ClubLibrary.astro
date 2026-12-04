@@ -49,7 +49,7 @@ const groups=clubGroups.map(group=>({...group,rows:videos.filter(row=>row.group=
    tab.addEventListener('click',event=>{event.preventDefault();activate(tab.dataset.clubTab!);history.replaceState(null,'',tab.hash);});
    tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activate(tabs[next].dataset.clubTab!);tabs[next].focus();});
   });
-  document.querySelectorAll<HTMLAnchorElement>('[data-club-group-link]').forEach(link=>link.addEventListener('click',()=>activate(link.dataset.clubGroupLink!)));
+  document.querySelectorAll<HTMLAnchorElement>('[data-club-group-link]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();activate(link.dataset.clubGroupLink!);history.replaceState(null,'',link.hash);library.querySelector('.club-library-tabs')?.scrollIntoView({block:'start',behavior:'instant'});}));
   const fromHash=()=>{const group=location.hash.replace('#club-','');if(panels.some(panel=>panel.dataset.clubPanel===group))activate(group);};
   activate(panels[0]?.dataset.clubPanel||'');fromHash();addEventListener('hashchange',fromHash);
   library.querySelectorAll<HTMLAnchorElement>('[data-club-play="embed"]').forEach(link=>link.addEventListener('click',event=>{
@@ -58,7 +58,7 @@ const groups=clubGroups.map(group=>({...group,rows:videos.filter(row=>row.group=
    event.preventDefault();screen.replaceChildren(template.content.cloneNode(true));
    const caption=panel.querySelector('[data-club-current]');if(caption)caption.textContent=link.dataset.clubTitle||'';
    panel.querySelectorAll('[data-club-play]').forEach(item=>item.removeAttribute('aria-current'));link.setAttribute('aria-current','true');
-   screen.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   screen.scrollIntoView({block:'nearest',behavior:'instant'});
   }));
  }
 </script>

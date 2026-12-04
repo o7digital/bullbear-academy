@@ -27,7 +27,7 @@
 .club-program-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c9c9c5;padding-block:21px;margin-top:auto;font-size:14px}.club-program-link span{font-size:25px;color:#e25814}.club-program-futures .club-program-link{border-color:#ffffff30}.club-program-link:hover{color:#b7430b}.club-program-futures .club-program-link:hover{color:#ef7b40}
 .club-archive-note{font-size:12px;line-height:1.9;color:#777;margin-top:23px}
 .club-library{background:#eaeae6;padding-block:85px 95px;scroll-margin-top:30px}
-.club-library-tabs{display:flex;gap:30px;border-bottom:1px solid #c9c9c5;flex-wrap:wrap;margin-bottom:30px}
+.club-library-tabs{display:flex;gap:30px;border-bottom:1px solid #c9c9c5;flex-wrap:wrap;margin-bottom:30px;scroll-margin-top:30px}
 .club-library-tabs a{padding:15px 0;font-size:14px;line-height:1.5;border-bottom:2px solid transparent;margin-bottom:-1px}.club-library-tabs a[aria-selected=true]{border-bottom-color:#b7430b;color:#b7430b}
 .club-library-tabs a>span{font-size:10px;margin-left:12px;font-variant-numeric:tabular-nums;color:#777}
 .club-library-panel{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:35px;align-items:start;scroll-margin-top:30px;margin-bottom:25px}
