@@ -16,11 +16,3 @@ $('#contact-form')?.addEventListener('submit',e=>{e.preventDefault();const n=$('
 $('#contact-name')?.addEventListener('input',()=>$('#contact-name').setCustomValidity(''));
 $('#edit-message')?.addEventListener('click',()=>{$('#contact-form').hidden=false;$('#contact-review').hidden=true;$('#contact-name').focus();});
 $$('[data-category]').forEach(b=>b.addEventListener('click',()=>{$$('[data-category]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let count=0;$$('[data-course-category]').forEach(c=>{c.hidden=b.dataset.category!=='Todos'&&c.dataset.courseCategory!==b.dataset.category;if(!c.hidden)count++;});$('#course-count').textContent=(ui.courseCount[pluralRules.select(count)]??ui.courseCount.other).replace('{count}',String(count));}));
-
-const scrollingHeader=$('[data-scroll-header]');
-if(scrollingHeader){
- const updateHeader=()=>scrollingHeader.classList.toggle('is-scrolled',window.scrollY>50);
- window.addEventListener('scroll',updateHeader,{passive:true});
- window.addEventListener('pageshow',updateHeader);
- updateHeader();
-}

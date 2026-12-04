@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import AcademyContent from '../components/AcademyContent.astro';
 import {contentFor,records} from '../data/content';
 import source from '../../cms/source-content.json';
-import {getLocale,translator} from '../i18n/index';
+import {getLocale,translator,localizePath} from '../i18n/index';
 import {parsePrivacyNotice,privacyHeading,privacyEmail} from '../lib/privacy.mjs';
 import '../styles/privacy.css';
 const lang=getLocale(Astro.url.pathname);
@@ -12,7 +12,6 @@ const managed=contentFor('privacidad',lang,'page');
 const notice=managed.find(row=>row.id==='bba-d438102f801b69db280af714c69b')||managed[0];
 const local=source.pages.find(row=>row.section==='privacidad');
 const title=notice?.title||t("Aviso de privacidad");
-const split=title.lastIndexOf(' ');
 const parsed=parsePrivacyNotice(notice?.body||local?.body||'');
 const logoImage=records.find(row=>row.id==='site-logo')?.image||'/assets/logo-official.png';
 const watermarkImage=logoImage==='/assets/logo-official.png'?'/assets/logo-official-outline.svg':logoImage;
@@ -23,8 +22,8 @@ const displayText=(text:string)=>text.replace(/\[email[\s\u00a0]*protected\]/giu
  <div class="privacy-watermark" aria-hidden="true"><img src={watermarkImage} width="339" height="90" alt="" decoding="async"/></div>
  <div class="privacy-document wrap">
   <section class="privacy-hero" aria-labelledby="privacy-title">
-   <p class="privacy-eyebrow">BULL & BEAR ACADEMY</p>
-   <h1 id="privacy-title">{split<0?title:<>{title.slice(0,split)}<em>{title.slice(split+1)}</em></>}</h1>
+   <div class="privacy-topline"><a class="privacy-back" href={localizePath('/',lang)}><span aria-hidden="true">←</span> {t("Inicio")}</a><p class="privacy-eyebrow">BULL & BEAR ACADEMY</p></div>
+   <h1 id="privacy-title">{title}</h1>
    <p class="privacy-intro">{t("Información sobre el tratamiento de tus datos personales y los medios para ejercer tus derechos.")}</p>
    <div class="privacy-meta"><span>BULL & BEAR COFFEE TRADING ROOM & CLUB, S.A. DE C.V.</span><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a></div>
   </section>

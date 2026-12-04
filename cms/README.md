@@ -88,7 +88,7 @@ Les compléments du 3 décembre 2026 utilisent les textes traduits et éditables
 
 ## Présentation de la confidentialité
 
-La fiche de page de la rubrique Privacidad conserve le document complet et ses sept traductions. `src/lib/privacy.mjs` recompose ses paragraphes et ses cinq rubriques pour la page publique ; les mots du document restent conservés. Le formulaire de cette fiche permet toujours de modifier le texte complet. Les nouveaux libellés de sommaire et d’introduction sont des textes traduits de la même rubrique. Le filigrane reprend le logo officiel et l’en-tête reste transparent ; un voile sombre en dégradé apparaît derrière lui après défilement uniquement sur cette page, comme sur Artimex.
+La fiche de page de la rubrique Privacidad conserve le document complet et ses sept traductions. `src/lib/privacy.mjs` recompose ses paragraphes et ses cinq rubriques pour la page publique ; les mots du document restent conservés. Le formulaire de cette fiche permet toujours de modifier le texte complet. Les nouveaux libellés de sommaire et d’introduction sont des textes traduits de la même rubrique. Le filigrane reprend le logo officiel complet. La page adopte une lecture sobre inspirée de La Casa Que Canta : titre sans sérif de 28 px (24 px sur mobile), gras, intertitres compacts et lien de retour à l’accueil. L’en-tête principal, le bandeau de prévisualisation et leurs menus ne sont pas rendus sur cette page. Le sommaire tient compte de l’absence de barre fixe.
 
 ## B&B News, carte éditoriale et Buffer
 

@@ -44,13 +44,13 @@ La home conserve uniquement son visuel principal, les six portraits et sa vidéo
 
 ## Présentation de l’avis de confidentialité — 3 décembre 2026
 
-La page reprend la direction visuelle demandée à partir de https://www.artimexbakery.com/en/privacy-notice/ et du composant local Artimex : fond gris clair, filigrane fixe, grands titres, sommaire latéral et voile sombre en dégradé derrière l’en-tête transparent au défilement. Le filigrane utilise la signature complète du logo officiel Bull & Bear, symbole et nom, sans importer d’éléments de marque Artimex. Le comportement d’en-tête est limité à la page de confidentialité.
+La page reprend la direction visuelle demandée à partir de https://www.artimexbakery.com/en/privacy-notice/ et du composant local Artimex : fond gris clair, filigrane fixe et sommaire latéral. La présentation a ensuite été compactée selon la référence La Casa Que Canta demandée le 4 décembre 2026. Le filigrane utilise la signature complète du logo officiel Bull & Bear, symbole et nom, sans importer d’éléments de marque Artimex. L’en-tête principal est désormais retiré uniquement de la page de confidentialité.
 
 Le document et ses traductions restent issus de la fiche Directus existante. Les retours de ligne sont recomposés pour la lecture et les cinq rubriques sont balisées, sans réécriture des dispositions du texte. Le contact `contacto@bullandbear-academy.com` remplace uniquement le masque `[email protected]` de l’import ; il a été décodé depuis le lien Cloudflare du paragraphe ARCO de la page officielle le 3 décembre 2026. Aucune clause ou date du document Artimex n’a été transposée.
 
 Le filigrane complet est tracé en contours SVG depuis le canal alpha du fichier de l’en-tête `logo-official.png` (339 × 90), afin de rester net à grande taille et sur écran Retina. `logo-official-outline.svg` conserve la signature entière, y compris BULL&BEAR et ACADEMY. Si le logo de l’en-tête est remplacé dans le CMS, le filigrane utilise également ce nouveau fichier complet.
 
-Le traitement au défilement reprend le pseudo-élément Artimex : dégradé vertical de noir à 50 % vers transparent sur 150 px. Le fond de l’en-tête reste transparent et le logo, les liens et le bouton de menu conservent leur teinte sombre. Aucun bandeau noir plein n’est appliqué au défilement.
+La correction du 4 décembre 2026 reprend la sobriété de [La Casa Que Canta](https://www.lacasaquecanta.com/privacy-policy) : titre principal petit et gras, intertitres compacts et accès discret à l’accueil. Le menu principal, le bandeau de prévisualisation et l’ancien dégradé au défilement sont retirés de la page. Le filigrane complet et les textes juridiques sont conservés.
 
 ## B&B News · restitution éditoriale
 
