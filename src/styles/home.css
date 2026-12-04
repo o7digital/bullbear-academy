@@ -6,8 +6,9 @@
 .home-page .feature-grid h3{line-height:1.15}
 .home-page .feature-grid p{font-size:.875rem;line-height:1.85}
 .home-page .recognition{gap:40px}
+.home-page .recognition-year{font-family:'Instrument Serif',Georgia,serif}
 .home-page .recognition-copy{flex:1;min-width:0}
-.home-page .recognition-award{width:168px;flex-shrink:0}
+.home-page .recognition-award{width:210px;flex-shrink:0}
 .home-page .recognition-award img{width:100%;height:auto;object-fit:contain}
 .home-page .recognition .text-button{white-space:nowrap;margin-left:0}
 .home-page .editorial-copy p{font-size:.9375rem;line-height:1.85}
@@ -22,14 +23,14 @@
 .home-session-topics a:hover{text-decoration:underline}
 .home-page .mentor-card>.mentor-bio{font-size:.875rem;line-height:1.8;margin-top:15px;max-width:340px}
 .home-page :is(.split,.method-grid,.section-heading,.recognition)>*{min-width:0}
-@media(max-width:1000px){.home-page .recognition{gap:25px;flex-wrap:wrap}.home-page .recognition .text-button{margin-left:0}.home-page .recognition-award{width:140px}}
-@media(max-width:760px){.home-page .feature-grid{gap:30px 22px}.home-page .recognition{gap:22px}.home-page .recognition>div{flex:1;min-width:185px}.home-page .recognition .text-button{margin-left:auto}.home-page .recognition-award{width:140px}.home-page .mentor-card>.mentor-bio{max-width:none}}
+@media(max-width:1000px){.home-page .recognition{gap:25px;flex-wrap:wrap}.home-page .recognition .text-button{margin-left:0}.home-page .recognition-award{width:175px}}
+@media(max-width:760px){.home-page .feature-grid{gap:30px 22px}.home-page .recognition{gap:22px}.home-page .recognition>div{flex:1;min-width:185px}.home-page .recognition .text-button{margin-left:auto}.home-page .recognition-award{width:175px}.home-page .mentor-card>.mentor-bio{max-width:none}}
 @media(max-width:360px){.home-session-topics ul{grid-template-columns:1fr;gap:12px}.home-page .feature-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.home-page .news-grid>a,.home-page .feature-grid article{transition:none}.home-page .news-grid>a:hover{transform:none}}
 @media(max-width:760px){
- .home-page .recognition{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:18px 20px}
+ .home-page .recognition{--recognition-award-size:clamp(132px,38.5vw,150px);display:grid;grid-template-columns:minmax(0,1fr) var(--recognition-award-size);gap:18px 20px}
  .home-page .recognition-year{grid-column:1;grid-row:1}
  .home-page .recognition-copy{grid-column:1;grid-row:2;min-width:0}
- .home-page .recognition-award{grid-column:2;grid-row:1 / span 2;width:120px;align-self:center}
+ .home-page .recognition-award{grid-column:2;grid-row:1 / span 2;width:var(--recognition-award-size);align-self:center}
  .home-page .recognition .text-button{grid-column:1 / -1;grid-row:3;justify-self:start;margin-left:0}
 }
