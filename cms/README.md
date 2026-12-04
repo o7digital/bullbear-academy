@@ -2,6 +2,10 @@
 
 Site de validation : https://bullbear-academy-dev.vercel.app. Studio éditorial en espagnol : https://bull-academy-studio-dev.up.railway.app. Son interface reprend la structure de Nathalie Studio avec l'identité orange, crème et anthracite de l'académie. Directus 12.6.1, PostgreSQL 18 et le Studio Node sont hébergés dans le projet Railway `bull-academy-studio`, environnement **dev**. Les identifiants non sensibles sont dans `deployment.json`.
 
+Les deux adresses `bullbear-academy-dev.vercel.app` et `bullbear-academy-preview.vercel.app` sont des domaines du projet Vercel rattachés à la branche **dev** (`gitBranch: "dev"`). Elles suivent automatiquement les publications demandées par le Studio. Ne pas conserver le lien de prévisualisation comme simple alias épinglé à un ancien déploiement. L'accès public est autorisé par une exception `alias-protection-override` sur ces deux adresses ; les URL uniques des déploiements et le Studio gardent leur protection. Le domaine WordPress officiel et ses DNS ne sont pas modifiés.
+
+Le bouton **Publicar en dev** retourne HTTP 202 lorsque Vercel accepte la demande. Le nouveau contenu devient visible après la réussite de la compilation et l'affectation des domaines. La vérification du 4 décembre 2026 a utilisé une modification temporaire réelle dans l'éditeur visuel, l'enregistrement avec les sept traductions, le bouton de publication et le contrôle HTTP public des deux adresses. Le contenu espagnol et les traductions d'origine ont ensuite été restaurés exactement et republiés.
+
 ## Connexion et édition
 
 Le formulaire public de Contacto et les dialogues « Hablemos de tu formación » utilisent Formspree (`https://formspree.io/f/xdeznbjv`), configuré à la demande d'Olivier. Leurs libellés, confirmations et erreurs sont traduits dans les huit langues et disponibles parmi les textes éditoriaux. Les messages sont envoyés à Formspree à la soumission explicite du visiteur ; cette intégration ne crée pas de fiche Directus. Le formulaire de demande dans Charly conserve son circuit existant. Les boutons WhatsApp du site sont supprimés.
