@@ -50,6 +50,7 @@ const clientMessages = {
    <nav class="footer-navigation" aria-label={t("Explorar la academia")}>
     <span class="footer-label">{t("Explorar la academia")}</span>
     {nav.filter(([label]) => ['Nosotros', 'Trading Club', 'Cursos', 'FAQ'].includes(label)).map(([label, href]) => <a href={localizePath(href, lang)}>{t(label)}</a>)}
+    <a href={localizePath("/noticias/",lang)}>B&B News</a>
    </nav>
    <div class="footer-location">
     <span class="footer-label">{t("CIUDAD DE MÉXICO")}</span>

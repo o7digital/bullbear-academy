@@ -5,7 +5,7 @@ export class PreviewError extends Error {
  constructor(status,message){super(message);this.status=status;}
 }
 export function previewPath(page){
- if(typeof page!=='string'||(!sections.some(s=>s[2].split('#')[0]===page)&&!/^\/tienda\/producto\/[a-z0-9-]{1,200}\/$/.test(page)))throw new PreviewError(400,'Selecciona una página del sitio.');
+ if(typeof page!=='string'||(!sections.some(s=>s[2].split('#')[0]===page)&&!/^\/tienda\/producto\/[a-z0-9-]{1,200}\/$/.test(page)&&!/^\/noticias\/[a-z0-9-]{1,140}\/$/.test(page)))throw new PreviewError(400,'Selecciona una página del sitio.');
  return page;
 }
 const attr=(node,name)=>node.attrs?.find(a=>a.name===name)?.value;

@@ -9,6 +9,7 @@ import {sections,locales,hashSource,assertReady,validateRecord,validateStripePri
 import {previewPath,assetPath,annotatePreview,previewDocument,proxyCss} from './preview.mjs';
 import {createSeoAccess} from './seo-access.mjs';
 import {saveSeo,seoSections} from './seo.mjs';
+import {createEditorial} from './editorial.mjs';
 
 const env=process.env;
 const production=env.NODE_ENV==='production';
@@ -35,8 +36,8 @@ async function directus(path,token,method='GET',data){const response=await fetch
 async function session(req,res){try{const value=req.headers.cookie?.split('; ').find(x=>x.startsWith('bull_studio='))?.slice(12);if(!value)throw 0;const data=unseal(value);if(data.until<Date.now())throw 0;if(data.expires<Date.now()+30000){const response=await fetch(cms+'/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:data.refresh,mode:'json'}),signal:AbortSignal.timeout(15000)});if(!response.ok)throw 0;const {data:next}=await response.json();data.token=next.access_token;data.refresh=next.refresh_token;data.expires=Date.now()+next.expires;cookie(res,data);}return data;}catch{throw fail('Entra al Studio para continuar.',401);}}
 const lockState={tail:Promise.resolve()};
 function serialize(fn){const next=lockState.tail.then(fn);lockState.tail=next.catch(()=>{});return next;}
-async function saveRecord(input,current,token){let row;try{row=validateRecord(input,current);}catch(error){throw fail(error.message,400);}row.id=current?.id||randomUUID();const changed=!current||hashSource(row)!==current.source_hash||['duration','category'].some(k=>row[k]!==current?.[k]);
- if(changed){const fields=row.kind==='course'?[...textFields,'duration','category']:textFields;const sources=fields.map(key=>({key,value:row[key]||''}));const translated=await translateSpanish(sources,{key:env.OPENAI_API_KEY,model:env.TRANSLATION_MODEL||'gpt-5.4-mini'});row.translations=translated;row.source_hash=hashSource(row);}
+async function saveRecord(input,current,token){let row;try{row=validateRecord(input,current);}catch(error){throw fail(error.message,400);}row.id=current?.id||randomUUID();if(row.kind==='article'){const query=encodeURIComponent(JSON.stringify({kind:{_eq:'article'},slug:{_eq:row.slug},id:{_neq:row.id}}));if((await directus('/items/academy_content?filter='+query+'&limit=1&fields=id',token)).length)throw fail('Este enlace ya pertenece a otro artículo.');}const changed=!current||hashSource(row)!==current.source_hash||['duration','category'].some(k=>row[k]!==current?.[k]);
+ if(changed){const fields=['course','article'].includes(row.kind)?[...textFields,'duration','category']:textFields;const sources=fields.map(key=>({key,value:row[key]||''}));const translated=await translateSpanish(sources,{key:env.OPENAI_API_KEY,model:env.TRANSLATION_MODEL||'gpt-5.4-mini'});row.translations=translated;row.source_hash=hashSource(row);}
  assertReady(row);
  return directus('/items/academy_content'+(current?'/'+encodeURIComponent(row.id):''),token,current?'PATCH':'POST',row);
 }
@@ -75,6 +76,7 @@ async function webhook(req,res){if(!stripe||!env.STRIPE_WEBHOOK_SECRET)throw fai
  json(res,200,{received:true});
 }
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.avif':'image/avif','.gif':'image/gif','.ttf':'font/ttf','.svg':'image/svg+xml'};
+const editorial=createEditorial({load:auth=>directus('/items/academy_editorial/workspace',auth.token),save:(auth,data)=>directus('/items/academy_editorial/workspace',auth.token,'PATCH',data),owner:async auth=>(await seoStatus(auth)).eligible,seal,unseal});
 const staticRoot=resolve(import.meta.dirname,'public');
 const server=createServer(async(req,res)=>{try{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('X-Frame-Options','DENY');
@@ -91,6 +93,7 @@ const server=createServer(async(req,res)=>{try{
  if(path.startsWith('/api/')){
   const auth=await session(req,res);const isAsset=path==='/api/preview-asset'||path.startsWith('/api/asset/');limit(req,isAsset?'asset':'api',isAsset?600:120);
   if(path==='/api/session'&&req.method==='GET'){const user=await directus('/users/me?fields=id,email,first_name,last_name',auth.token);return json(res,200,{user,sections,locales,preview:website,seoAccess:seoAccess.status(auth,seoEmails.includes(user.email?.toLowerCase())),payments:{configured:Boolean(stripe&&env.STRIPE_WEBHOOK_SECRET),enabled:Boolean(allowCheckout),mode:'test'},translation:Boolean(env.OPENAI_API_KEY)});}
+  if(path==='/api/editorial'||path.startsWith('/api/editorial/')){const input=req.method==='POST'?await body(req):{};return json(res,200,await serialize(()=>editorial(path,req.method,input,auth)));}
   if(path==='/api/logout'&&req.method==='POST'){seoAccess.lock(auth);await fetch(cms+'/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:auth.refresh})}).catch(()=>{});cookie(res,null);return json(res,200,{ok:true});}
   if(path==='/api/preview'&&req.method==='GET')return await preview(req,res,url,auth);
   if(path==='/api/preview-asset'&&req.method==='GET'){
@@ -121,7 +124,7 @@ const server=createServer(async(req,res)=>{try{
   if(path==='/api/orders'&&req.method==='GET')return json(res,200,{data:await directus('/items/academy_orders?limit=100&sort=-id',auth.token)});
   const match=path.match(/^\/api\/content\/([\w-]{1,200})$/);
   if(match&&req.method==='PATCH'){const input=await body(req);const data=await serialize(async()=>saveRecord(input,await directus('/items/academy_content/'+match[1],auth.token),auth.token));return json(res,200,{data});}
-  if(path==='/api/new'&&req.method==='POST'){const input=await body(req);if(!['media','event','course','mentor'].includes(input.kind))throw fail('Tipo de contenido inválido.');return json(res,201,{data:await serialize(()=>saveRecord({...input,status:input.status||'draft'},null,auth.token))});}
+  if(path==='/api/new'&&req.method==='POST'){const input=await body(req);if(!['media','event','course','mentor','article'].includes(input.kind))throw fail('Tipo de contenido inválido.');return json(res,201,{data:await serialize(()=>saveRecord({...input,status:input.status||'draft'},null,auth.token))});}
   if(path==='/api/publish'&&req.method==='POST'){return await serialize(async()=>{const rows=await directus('/items/academy_content?limit=-1',auth.token);rows.forEach(assertReady);if(!env.VERCEL_PREVIEW_DEPLOY_HOOK)throw fail('La publicación no está configurada.',503);const response=await fetch(env.VERCEL_PREVIEW_DEPLOY_HOOK,{method:'POST',signal:AbortSignal.timeout(20000)});if(!response.ok)throw fail('No se pudo solicitar la publicación. Vuelve a intentar.',502);return json(res,202,{message:'Publicación de dev solicitada. Espera a que termine la compilación antes de revisar el sitio.'});});}
   if(path==='/api/upload'&&req.method==='POST'){
    const length=Number(req.headers['content-length']);if(!length||length>251*1024*1024||!req.headers['content-type']?.startsWith('multipart/form-data;'))throw fail('Sube una imagen o vídeo de hasta 250 MB.',413);

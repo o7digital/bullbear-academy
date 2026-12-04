@@ -51,3 +51,9 @@ Le document et ses traductions restent issus de la fiche Directus existante. Les
 Le filigrane complet est tracé en contours SVG depuis le canal alpha du fichier de l’en-tête `logo-official.png` (339 × 90), afin de rester net à grande taille et sur écran Retina. `logo-official-outline.svg` conserve la signature entière, y compris BULL&BEAR et ACADEMY. Si le logo de l’en-tête est remplacé dans le CMS, le filigrane utilise également ce nouveau fichier complet.
 
 Le traitement au défilement reprend le pseudo-élément Artimex : dégradé vertical de noir à 50 % vers transparent sur 150 px. Le fond de l’en-tête reste transparent et le logo, les liens et le bouton de menu conservent leur teinte sombre. Aucun bandeau noir plein n’est appliqué au défilement.
+
+## B&B News · restitution éditoriale
+
+L'accueil WordPress source expose deux affiches de B&B News, sans fiches d'articles associées : « La verdadera educación en trading » (`/wp-content/uploads/2026/01/l_verdadera_educacion_bull_and_bear_academy.jpg`) et l'annonce de mentoría (`/wp-content/uploads/2025/12/web_202122025.jpg`). Leur texte a été retranscrit et reformulé en deux articles lisibles, sans charger ces affiches sur l'accueil. Les mois proviennent des chemins des médias et sont présentés comme archives ; aucun jour de publication n'a été déduit. La mention de compte fondeado de 100 USD reste une référence historique dans l'article, sans l'ériger en offre actuelle. Les notes de source complètes restent dans le CMS privé.
+
+La mise en page de la rubrique reprend les principes de l'agenda [Business Suites Kepler](https://www.businesssuiteskepler.com/#eventos) : titres lisibles, métadonnées, sélection de période et accès à un contenu réel. Elle conserve les polices et la palette de Bull Academy, avec une présentation principalement typographique. La carte éditoriale et le connecteur Buffer adaptent les modules du Studio Neurodiversa, avec stockage et comptes séparés.

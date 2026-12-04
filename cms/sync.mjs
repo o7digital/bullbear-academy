@@ -35,7 +35,7 @@ for(const row of records)for(const field of ['image','video']){
  row[field]=files.get(file);
 }
 // Stripe IDs and editorial provenance stay on the server. Checkout accepts a course ID only.
-for(const row of records){delete row.stripe_price_id;delete row.source_hash;delete row.key_hash;}
+for(const row of records){delete row.stripe_price_id;delete row.source_hash;delete row.key_hash;delete row.source_notes;}
 const result={records,seo,studio:process.env.PUBLIC_STUDIO_URL||'',commerce:process.env.PUBLIC_COMMERCE_URL||'',generated_at:new Date().toISOString()};
 await writeFile('src/data/cms.generated.json',JSON.stringify(result));
 console.log('CMS synchronized:',records.length,'published records;',files.size,'uploaded files.');

@@ -19,6 +19,7 @@ export const translator = (locale: Locale) => (text: string): string =>
 const pageRoutes: Record<string, string> = {
   '/': '/en/',
   '/nosotros/': '/en/about/',
+  '/noticias/': '/en/news/',
   '/aviso-de-privacidad/': '/en/privacy/',
   '/trading-club/': '/en/trading-club/',
   '/videos/': '/en/videos/',
@@ -54,6 +55,9 @@ export function localizePath(pathname: string, locale: Locale): string {
   const path = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
   const sourceLocale = getLocale(path);
   const englishPath = sourceLocale === 'es' ? path : `/en${path.slice(sourceLocale.length + 1)}`;
+  const dynamicNews = englishPath.match(/^\/en\/news\/([^/]+)\/$/);
+  if(dynamicNews)return (locale==='es'?`/noticias/${dynamicNews[1]}/`:`/${locale}/news/${dynamicNews[1]}/`)+suffix;
+  if(path.startsWith('/noticias/')&&path!=='/noticias/')return (locale==='es'?path:`/${locale}/news/${path.split('/')[2]}/`)+suffix;
   const dynamicCourse = englishPath.match(/^\/en\/courses\/([^/]+)\/$/);
   const spanish = spanishRoutes[englishPath] ?? (dynamicCourse ? `/tienda/producto/${dynamicCourse[1]}/` : path);
   const fallback = spanish.startsWith('/tienda/producto/') ? `/en/courses/${spanish.split('/')[3]}/` : path;

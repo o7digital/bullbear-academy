@@ -1,4 +1,8 @@
 ---
+import News from '../noticias/index.astro';
+import NewsStory from '../noticias/[slug].astro';
+import {newsArticles} from '../../data/news';
+import {articlePath} from '../../lib/news.mjs';
 import Home from '../index.astro';
 import Privacy from '../aviso-de-privacidad.astro';
 import About from '../nosotros.astro';
@@ -18,6 +22,7 @@ export function getStaticPaths() {
     '/': Home,
     '/aviso-de-privacidad/': Privacy,
     '/nosotros/': About,
+    '/noticias/': News,
     '/trading-club/': Club,
     '/videos/': Videos,
     '/aprende-lo-fundamental-del-trading/': Webinars,
@@ -32,12 +37,13 @@ export function getStaticPaths() {
       params: { locale, path: localizePath(path, locale).slice(locale.length + 2, -1) || undefined },
       props: { Page },
     })),
+    ...newsArticles(locale).map(article=>({params:{locale,path:articlePath(article,locale).slice(locale.length+2,-1)},props:{Page:NewsStory,article}})),
     ...getCourses(locale).map(course => ({
       params: { locale, path: course.url.slice(locale.length + 2, -1) },
       props: { Page: Course, course },
     })),
   ]);
 }
-const { Page, course } = Astro.props;
+const { Page, course, article } = Astro.props;
 ---
-<Page course={course}/>
+<Page course={course} article={article}/>

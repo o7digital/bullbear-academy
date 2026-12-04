@@ -7,12 +7,14 @@ import Stripe from 'stripe';
 import {hashSeoPassword} from './seo-access.mjs';
 
 test('Studio protects content and files; signed Stripe events update a single order',async t=>{
+ let editorial={id:'workspace',revision:0,value:{maps:[],social:[]}};
  const orders=new Map();const adminToken='fixture-directus-access-private';
  const cms=createServer(async(req,res)=>{
   let raw='';for await(const c of req)raw+=c;const input=raw?JSON.parse(raw):{};let data;
   if(req.url==='/auth/login'){if(input.password!=='correct'){res.writeHead(401);return res.end('{}');}data={access_token:adminToken,refresh_token:'fixture-refresh-private',expires:900000};}
   else if(req.headers.authorization!=='Bearer '+adminToken&&req.headers.authorization!=='Bearer fixture-commerce-private'){res.writeHead(401);return res.end('{}');}
   else if(req.url.startsWith('/users/me'))data={id:'editor',email:'editor@example.com',first_name:'Editor'};
+  else if(req.url.startsWith('/items/academy_editorial')){if(req.method==='PATCH')editorial={...editorial,...input};data=editorial;}
   else if(req.url.startsWith('/items/academy_content'))data=[];
   else if(req.url.startsWith('/items/academy_seo'))data=[];
   else if(req.url.startsWith('/items/academy_orders')){
@@ -27,10 +29,15 @@ test('Studio protects content and files; signed Stripe events update a single or
  for(let attempt=0;attempt<100;attempt++){try{if((await fetch(origin+'/health')).ok)break;}catch{}await pause(30);}
  const post=(path,data,headers={})=>fetch(origin+path,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,...headers},body:JSON.stringify(data)});
  assert.equal((await fetch(origin+'/api/content')).status,401);
+ assert.equal((await fetch(origin+'/api/editorial')).status,401);
  assert.equal((await fetch(origin+'/api/asset/c7978f50-bc32-4ab1-b8bb-94bdb505bd27')).status,401);
  assert.equal((await post('/api/login',{email:'editor@example.com',password:'correct'},{Origin:'https://attacker.example'})).status,403);
  const login=await post('/api/login',{email:'editor@example.com',password:'correct'});assert.equal(login.status,200);
  const cookie=login.headers.get('set-cookie').split(';')[0];assert.match(login.headers.get('set-cookie'),/HttpOnly/);assert.match(login.headers.get('set-cookie'),/SameSite=Strict/);assert.ok(!cookie.includes(adminToken));assert.ok(!(await login.text()).includes(adminToken));
+ assert.equal((await fetch(origin+'/api/editorial',{headers:{Cookie:cookie}})).status,200);
+ assert.equal((await post('/api/editorial/map',{}, {Cookie:cookie,Origin:'https://attacker.example'})).status,403);
+ const saved=await post('/api/editorial/map',{root:'root',title:'Private plan',nodes:[{id:'root',x:10,y:20,title:'Academy'}],edges:[]},{Cookie:cookie});assert.equal(saved.status,200);assert.equal((await saved.json()).map.revision,1);
+ const reload=await fetch(origin+'/api/editorial',{headers:{Cookie:cookie}});assert.equal((await reload.json()).maps[0].title,'Private plan');
  const session=await fetch(origin+'/api/session',{headers:{Cookie:cookie}});assert.equal(session.status,200);const text=await session.text();assert.ok(!text.includes('private'));assert.equal((await fetch(origin+'/api/content',{headers:{Cookie:cookie}})).status,200);
  assert.equal((await fetch(origin+'/api/content',{headers:{Cookie:cookie.replace(/.$/,'!')}})).status,401);
  assert.equal((await fetch(origin+'/api/preview?page=/',{headers:{}})).status,401);

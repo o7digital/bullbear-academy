@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {articlePath,articlePeriod,periodLabel,sortArticles} from '../src/lib/news.mjs';
+test('recovered news preserves monthly archival provenance without inventing publication days',async()=>{const rows=JSON.parse(await readFile(new URL('../src/data/news.json',import.meta.url)));assert.equal(rows.length,2);assert.deepEqual(rows.map(articlePeriod),['2026-01','2025-12']);assert.ok(rows.every(r=>!r.date&&!r.image&&r.source_notes.includes('https://www.bullandbear-academy.com/')));assert.match(rows[1].body,/100 USD/);assert.match(rows[1].body,/histórico/);});
+test('only public news appears, newest archive first, with real article routes in eight languages',()=>{const rows=[{id:'a',kind:'article',slug:'education',period:'2025-12',status:'published'},{id:'b',kind:'article',slug:'mentoring',period:'2026-01',status:'published'},{id:'c',kind:'article',period:'2027-01',status:'draft'},{id:'d',kind:'article',status:'archived'}];assert.deepEqual(sortArticles(rows).map(r=>r.id),['b','a']);assert.equal(articlePath(rows[0]),'/noticias/education/');for(const lang of ['en','ru','zh','de','it','fr','pt']){assert.equal(articlePath(rows[0],lang),`/${lang}/news/education/`);assert.ok(periodLabel('2026-01',lang));}assert.equal(periodLabel('2026-13'),'');});

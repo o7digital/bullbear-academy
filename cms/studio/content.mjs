@@ -1,8 +1,8 @@
 import {createHash} from 'node:crypto';
 import {normalizeVideoInput} from './public/media.js';
 export const locales=['es','en','ru','zh','de','it','fr','pt'];
-export const sections=[['inicio','Inicio','/'],['nosotros','Nosotros','/nosotros/'],['trading-club','Trading Club','/trading-club/'],['videos','Videos','/videos/'],['webinars','Webinars','/aprende-lo-fundamental-del-trading/'],['guerra-de-traders','Guerra de Traders','/guerra-de-traders/'],['eventos','Eventos','/proximos-eventos/'],['cursos','Cursos y tienda','/tienda/'],['mentores','Mentores','/#mentores'],['contacto','Contacto','/contacto/'],['faq','Preguntas frecuentes','/preguntas-frecuentes-faq/'],['privacidad','Privacidad','/aviso-de-privacidad/'],['ajustes','Textos generales e idiomas','/']];
-export const kinds=['text','page','course','mentor','media','event'];
+export const sections=[['inicio','Inicio','/'],['noticias','B&B News','/noticias/'],['nosotros','Nosotros','/nosotros/'],['trading-club','Trading Club','/trading-club/'],['videos','Videos','/videos/'],['webinars','Webinars','/aprende-lo-fundamental-del-trading/'],['guerra-de-traders','Guerra de Traders','/guerra-de-traders/'],['eventos','Eventos','/proximos-eventos/'],['cursos','Cursos y tienda','/tienda/'],['mentores','Mentores','/#mentores'],['contacto','Contacto','/contacto/'],['faq','Preguntas frecuentes','/preguntas-frecuentes-faq/'],['privacidad','Privacidad','/aviso-de-privacidad/'],['ajustes','Textos generales e idiomas','/']];
+export const kinds=['text','page','course','mentor','media','event','article'];
 export const textFields=['title','body','value'];
 export const hashSource=row=>createHash('sha256').update(JSON.stringify(Object.fromEntries(textFields.map(k=>[k,row[k]||''])))).digest('hex');
 export function validateStripePrice(row,price){
@@ -20,7 +20,7 @@ export function assertReady(row) {
  }
 }
 export function validateRecord(input,current) {
- const allowed=['kind','section','title','body','value','status','sort','image','video','url','date','category','duration','mentor','source_price','currency','stripe_price_id'];
+ const allowed=['kind','section','title','body','value','status','sort','image','video','url','date','category','duration','mentor','source_price','currency','stripe_price_id','slug','period','source_notes'];
  if(!input || typeof input!=='object' || Array.isArray(input))throw new Error('Contenido inválido.');
  for(const key of Object.keys(input))if(!allowed.includes(key))throw new Error('Campo no permitido: '+key);
  const row={...current,...input};
@@ -35,7 +35,10 @@ export function validateRecord(input,current) {
  if(row.stripe_price_id&&!/^price_[a-zA-Z0-9]+$/.test(row.stripe_price_id))throw new Error('El precio Stripe debe comenzar por price_.');
  if(row.currency&&!/^[A-Z]{3}$/.test(row.currency))throw new Error('Usa un código de moneda de tres letras.');
  if(row.source_price&&!/^\d{1,9}(?:\.\d{1,2})?$/.test(row.source_price))throw new Error('Escribe el precio sin separadores de miles, por ejemplo 15900.00.');
+ if(row.date==='')row.date=null;
  if(row.date&&!/^\d{4}-\d{2}-\d{2}$/.test(row.date))throw new Error('Fecha inválida.');
- if(['course','mentor','media','event'].includes(row.kind)&&!row.title?.trim())throw new Error('Escribe un título.');
+ if(row.period&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(row.period))throw new Error('Mes inválido.');
+ if(row.kind==='article'){if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.slug||'')||(row.slug||'').length>140)throw new Error('Usa un enlace breve con letras minúsculas, números y guiones.');if(current?.slug&&row.slug!==current.slug)throw new Error('El enlace de un artículo se conserva para mantener sus enlaces.');}
+ if(['course','mentor','media','event','article'].includes(row.kind)&&!row.title?.trim())throw new Error('Escribe un título.');
  return Object.fromEntries([...allowed,'id','key','translations','source_hash'].filter(k=>row[k]!==undefined).map(k=>[k,row[k]]));
 }

@@ -1,6 +1,6 @@
 import cms from './cms.generated.json';
 import source from '../../cms/source-content.json';
-export type ContentRecord={id:string;kind:string;section:string;key?:string;title?:string;body?:string;value?:string;image?:string;video?:string;url?:string;date?:string;category?:string;duration?:string;mentor?:string;source_price?:string;currency?:string;sort?:number;translations?:Record<string,Record<string,string>>};
+export type ContentRecord={id:string;slug?:string;period?:string;source_notes?:string;status?:string;kind:string;section:string;key?:string;title?:string;body?:string;value?:string;image?:string;video?:string;url?:string;date?:string;category?:string;duration?:string;mentor?:string;source_price?:string;currency?:string;sort?:number;translations?:Record<string,Record<string,string>>};
 export const records:ContentRecord[]=cms.records;
 export const seoRecords:ContentRecord[]=cms.seo||[];
 export const studioURL=cms.studio;

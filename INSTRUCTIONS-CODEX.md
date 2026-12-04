@@ -38,7 +38,7 @@ Ce ZIP est autonome et n'embarque ni identifiant du Site privé ChatGPT, ni secr
 - Le formulaire prépare un message WhatsApp localement. Aucune donnée n'est enregistrée, aucune demande n'est envoyée automatiquement. Le visiteur choisit d'ouvrir WhatsApp puis d'envoyer son message.
 - Aucun paiement, compte élève, CRM, réservation, CMS ou collecte d'e-mail n'est connecté. Il faut définir ces intégrations avant un lancement commercial complet.
 - Les pages de vidéos renvoient aux canaux existants ; elles n'inventent pas de catalogue ni de nouvelles vidéos.
-- B&B News conserve la rubrique, avec des accès éditoriaux aux cours, au club et au projet. Aucun faux article d'actualité n'est publié.
+- B&B News conserve sa position sur l'accueil. Les deux publications originales sont restituées sous forme d'articles archivés, gérés dans le Studio avec leurs traductions. Voir `cms/README.md` pour la carte éditoriale et les brouillons Buffer. Aucun faux article d'actualité n'est publié.
 - Les mentions « proposition / vue privée » et `noindex,nofollow` sont volontaires pendant la présentation. Après validation du lancement officiel, mettre à jour ces mentions, définir le domaine canonique, produire le sitemap et activer l'indexation uniquement sur le domaine final.
 - Reconfirmer avec l'académie les programmes, prix, modalités, liens externes, prochaines dates et la formulation de la nomination 2024 avant publication commerciale.
 
