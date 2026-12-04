@@ -68,6 +68,10 @@ Le bootstrap est réexécutable : il ajoute les fiches et permissions manquantes
 
 Le dépôt ne possédait ni `main` ni `dev` à la réception de cette tâche. `dev` a été créée depuis `setup/astro-preview` au commit `e88bfa9`. Aucune fusion de `main` n'a pu être effectuée car la branche n'existe pas sur le remote.
 
+## Questions fréquentes
+
+La FAQ utilise quatorze fiches indépendantes dans **Preguntas frecuentes**. Le titre et la réponse sont directement éditables dans le canevas, puis enregistrés et traduits comme les autres contenus. L'archivage retire la question du prochain build ; le champ d'ordre détermine sa position dans son thème. `cms/import-faq.mjs` ajoute seulement les fiches manquantes depuis `src/data/faq.json`, sans écraser une édition existante. Le grand bloc source initial reste conservé pour la provenance et est exclu du rendu public pour éviter les répétitions. Les réponses sur les risques et les prix restent des textes éditoriaux du design.
+
 ## Vidéo de l’accueil
 
 Le bandeau vidéo d’origine (`zT8i84q4kDk`, chaîne officielle Bull & Bear) est intégré entre la définition du trading et le Trading Club dans les huit langues. Le Studio le présente dans **Inicio → Vídeo principal · Trading Club**. La fiche conserve son identifiant stable lors du remplacement par une autre vidéo YouTube ou un upload MP4/WebM. La lecture commence sans son à l’approche du bandeau ; les contrôles restent disponibles et la préférence système de réduction des animations désactive le démarrage automatique. Archiver cette fiche retire le bandeau du prochain build.

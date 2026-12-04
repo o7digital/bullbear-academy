@@ -3,9 +3,14 @@ import AcademyContent from "../components/AcademyContent.astro";
 import { getLocale, translator } from "../i18n/index";
 import Layout from "../layouts/Layout.astro";
 import FAQ from "../components/FAQ.astro";
-import Session from "../components/Session.astro";
+import {faqIds,faqSourceId} from '../data/faq';
 
 const lang = getLocale(Astro.url.pathname);
 const t = translator(lang);
+const [heading,...headingRest]=t("Preguntas frecuentes").split(/\s+/);
 ---
-<Layout title={t("Preguntas frecuentes — Bull & Bear Academy")}><section class="page-hero wrap"><span class="eyebrow">{t("ANTES DEL PRIMER PASO")}</span><h1>{t("Una decisión")}<br/><em>{t("bien informada.")}</em></h1></section><FAQ/><Session/><AcademyContent section="faq"/></Layout>
+<Layout title={t("Preguntas frecuentes — Bull & Bear Academy")}>
+ <section class="faq-hero wrap"><div><span class="eyebrow">{t("ANTES DE DAR EL PRIMER PASO")}</span><h1>{heading}{headingRest.length>0&&<><br/><em>{headingRest.join(' ')}</em></>}</h1></div><p>{t("Todo lo que necesitas saber sobre cursos, clases e inscripción.")}</p></section>
+ <FAQ/>
+ <AcademyContent section="faq" excludedIds={[faqSourceId,...faqIds]}/>
+</Layout>
