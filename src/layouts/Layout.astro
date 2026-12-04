@@ -11,7 +11,7 @@ const t = translator(lang);
 const logoImage=records.find(row=>row.id==='site-logo')?.image||'/assets/logo-official.png';
 const heroImage=records.find(row=>row.id==='site-hero')?.image||'/assets/hero.webp';
 const { title = 'Bull & Bear Academy — Formación con criterio', description = 'Formación en trading, mentoría y cultura financiera. Bull & Bear Academy.', home = false, legal = false } = Astro.props;
-const nav = [["Inicio", "/"], ["Nosotros", "/nosotros/"], ["Trading Club", "/trading-club/"], ["Videos", "/videos/"], ["Eventos", "/proximos-eventos/"], ["Cursos", "/tienda/"], ["Contacto", "/contacto/"], ["FAQ", "/preguntas-frecuentes-faq/"]];
+const nav = [["Inicio", "/"], ["Nosotros", "/nosotros/"], ["Trading Club", "/trading-club/"], ["B&B News", "/noticias/"], ["Videos", "/videos/"], ["Eventos", "/proximos-eventos/"], ["Cursos", "/tienda/"], ["Contacto", "/contacto/"], ["FAQ", "/preguntas-frecuentes-faq/"]];
 const path = Astro.url.pathname;
 const seoSection=sections.find((s:string[])=>s[2]===localizePath(path,'es'))?.[0];
 const seoSource=seoRecords.find(row=>row.section===seoSection);

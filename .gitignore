@@ -11,3 +11,7 @@ dist/
 public/_cms/
 src/data/cms.generated.json
 cms/studio/node_modules/
+
+# Built by the Studio mind map package and Docker build
+cms/studio/public/mindmap.js
+cms/studio/public/mindmap.css

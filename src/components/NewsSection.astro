@@ -6,28 +6,34 @@ import '../styles/news.css';
 const lang=getLocale(Astro.url.pathname),t=translator(lang);
 const {all=false}=Astro.props;
 const Heading=all?'h1':'h2';
-const articles=newsArticles(lang);
-const display=all?articles:articles.slice(0,4);
+const articles=newsArticles(lang),display=all?articles:articles.slice(0,3);
 const periods=[...new Set(display.map(articlePeriod).filter(Boolean))].sort().reverse();
+const categories=[...new Set(display.map(article=>article.category).filter(Boolean))];
 ---
-<section id="bb-news" class:list={['academy-news','section-pad',{ 'academy-news-index':all}]} aria-labelledby="news-title" data-news-section>
+<section id="bb-news" class:list={['academy-news','section-pad',{'academy-news-index':all}]} aria-labelledby="news-title" data-news-section>
  <div class="wrap">
-  <div class="section-label"><span>04 — B&B NEWS</span><span>{t("ACTUALIDAD DE LA ACADEMIA")}</span></div>
-  <div class="academy-news-heading">
-   <div><p class="academy-news-kicker">B&B News</p><Heading id="news-title">{t("El pulso")}<br/><em>{t("de la academia.")}</em></Heading></div>
-   <div><p>{t("Formación, mentoría y cultura financiera. Las publicaciones y las ideas que compartimos con nuestra comunidad.")}</p>{!all&&<a class="text-button" href={localizePath('/noticias/',lang)}>{t("Todas las publicaciones")}</a>}</div>
+  <div class="section-label"><span>{all?'B&B NEWS':'04 — B&B NEWS'}</span><span>{t("ACTUALIDAD DE LA ACADEMIA")}</span></div>
+  <header class="academy-news-heading">
+   <div><p class="academy-news-kicker">{t("Noticias e ideas")}</p><Heading id="news-title">{all?'B&B News':<>{t("El pulso")}<br/><em>{t("de la academia.")}</em></>}</Heading></div>
+   <div><p>{t("Formación, mentoría y cultura financiera. Las publicaciones y las ideas que compartimos con nuestra comunidad.")}</p>{!all&&<a class="text-button" href={localizePath('/noticias/',lang)}>{t("Todas las publicaciones")} <span aria-hidden="true">↗</span></a>}</div>
+  </header>
+  <div class="academy-news-toolbar">
+   <label class="academy-news-search"><span class="sr-only">{t("Buscar una publicación")}</span><input type="search" data-news-search placeholder={t("Buscar una publicación")} autocomplete="off"/></label>
+   <label><span class="sr-only">{t("Filtrar por mes")}</span><select data-news-period aria-label={t("Filtrar por mes")}><option value="">{t("Todo el archivo")}</option>{periods.map(period=><option value={period}>{periodLabel(period,lang)}</option>)}</select></label>
+   <label><span class="sr-only">{t("Todos los temas")}</span><select data-news-category aria-label={t("Todos los temas")}><option value="">{t("Todos los temas")}</option>{categories.map(category=><option value={category}>{category}</option>)}</select></label>
   </div>
-  <div class="academy-news-toolbar"><span>{t("Publicaciones de la academia")}</span><label><span class="sr-only">{t("Filtrar por mes")}</span><select data-news-period aria-label={t("Filtrar por mes")}><option value="">{t("Todo el archivo")}</option>{periods.map(period=><option value={period}>{periodLabel(period,lang)}</option>)}</select></label></div>
-  <div class="academy-news-grid">{display.map(article=><article class="academy-news-card" data-news-card data-period={articlePeriod(article)}>
-   {article.image&&<a class="academy-news-cover" href={articlePath(article,lang)} tabindex="-1" aria-hidden="true"><img src={article.image} alt="" loading="lazy" width="960" height="600"/></a>}
-   <div class="academy-news-card-body"><div class="academy-news-meta"><span>{article.category}</span><time datetime={article.date||article.period}>{periodLabel(articlePeriod(article),lang)}</time></div><h3><a href={articlePath(article,lang)}>{article.title}</a></h3><p>{article.value}</p><a class="academy-news-read" href={articlePath(article,lang)}>{t("Leer la historia")}<span aria-hidden="true">+</span></a></div>
+  <p class="academy-news-order">{t("Más recientes")}</p>
+  <div class:list={['academy-news-grid',{'academy-news-grid-three':display.length>=3}]}>{display.map(article=><article class="academy-news-card" data-news-card data-period={articlePeriod(article)} data-category={article.category}>
+   <div class="academy-news-card-body"><div class="academy-news-meta"><span>{article.category}</span>{articlePeriod(article)&&<time datetime={article.date||article.period}>{periodLabel(articlePeriod(article),lang)}</time>}</div><h3 data-studio-text={JSON.stringify({collection:'academy_content',id:article.id,field:'title'})}><a href={articlePath(article,lang)}>{article.title}</a></h3><p data-studio-text={JSON.stringify({collection:'academy_content',id:article.id,field:'value'})}>{article.value}</p><a class="academy-news-read" href={articlePath(article,lang)}>{t("Leer la historia")}<span aria-hidden="true">↗</span></a></div>
   </article>)}</div>
-  <p class="academy-news-empty" data-news-empty hidden>{t("No hay publicaciones en este mes.")}</p>
+  <p class="academy-news-empty" data-news-empty role="status" hidden>{t("Sin publicaciones con estos filtros.")}</p>
  </div>
 </section>
 <script>
 document.querySelectorAll<HTMLElement>('[data-news-section]').forEach(section=>{
- const filter=section.querySelector<HTMLSelectElement>('[data-news-period]');
- filter?.addEventListener('change',()=>{let visible=0;section.querySelectorAll<HTMLElement>('[data-news-card]').forEach(card=>{card.hidden=!!filter.value&&card.dataset.period!==filter.value;if(!card.hidden)visible++;});const empty=section.querySelector<HTMLElement>('[data-news-empty]');if(empty)empty.hidden=visible>0;});
+ const search=section.querySelector<HTMLInputElement>('[data-news-search]'),period=section.querySelector<HTMLSelectElement>('[data-news-period]'),category=section.querySelector<HTMLSelectElement>('[data-news-category]');
+ const normalize=(text:string)=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+ const filter=()=>{let visible=0;const query=normalize(search?.value.trim()||'');section.querySelectorAll<HTMLElement>('[data-news-card]').forEach(card=>{card.hidden=!!(period?.value&&card.dataset.period!==period.value||category?.value&&card.dataset.category!==category.value||query&&!normalize(card.textContent||'').includes(query));if(!card.hidden)visible++;});const empty=section.querySelector<HTMLElement>('[data-news-empty]');if(empty)empty.hidden=visible>0;};
+ search?.addEventListener('input',filter);period?.addEventListener('change',filter);category?.addEventListener('change',filter);
 });
 </script>

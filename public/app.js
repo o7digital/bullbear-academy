@@ -5,7 +5,7 @@ const menu=$('.menu-toggle'),mobile=$('#mobile-nav');
 function closeMenu(){menu?.setAttribute('aria-expanded','false');if(mobile)mobile.hidden=true;}
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));mobile.hidden=open;});
 $$('#mobile-nav a').forEach(a=>a.addEventListener('click',closeMenu));
-window.matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
+window.matchMedia('(min-width:1201px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();$$('.nav-dropdown').forEach(d=>d.open=false);}});
 let lastFocus;
 function showDialog(dialog){lastFocus=document.activeElement;closeMenu();dialog.showModal();document.body.classList.add('dialog-open');}

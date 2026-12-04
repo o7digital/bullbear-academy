@@ -2,16 +2,18 @@
 import Layout from '../../layouts/Layout.astro';
 import {newsArticles} from '../../data/news';
 import {getLocale,translator,localizePath} from '../../i18n/index';
-import {articlePeriod,periodLabel} from '../../lib/news.mjs';
+import {articlePeriod,periodLabel,storyBlocks} from '../../lib/news.mjs';
 import '../../styles/news.css';
 export function getStaticPaths(){return newsArticles('es').map(article=>({params:{slug:article.slug},props:{article}}));}
 const lang=getLocale(Astro.url.pathname),t=translator(lang);
 const article=Astro.props.article||newsArticles(lang).find(row=>row.slug===Astro.params.slug);
+const related=newsArticles(lang).filter(row=>row.id!==article.id).slice(0,3);
 ---
 <Layout title={`${article.title} — B&B News`} description={article.value}>
  <article class="news-story wrap">
   <a class="text-button" href={localizePath('/noticias/',lang)}>B&B News</a>
   <header class="news-story-heading"><div class="academy-news-meta"><span>{article.category}</span><time datetime={article.date||article.period}>{periodLabel(articlePeriod(article),lang)}</time></div><h1>{article.title}</h1><p>{article.value}</p></header>
-  <div class="news-story-layout"><aside><p>B&B News</p><a href={localizePath('/contacto/',lang)}>{t("Contacto")}</a></aside><div><div class="news-story-copy" data-studio-text={JSON.stringify({collection:'academy_content',id:article.id,field:'body'})}>{article.body?.split(/\n\n+/).map(paragraph=><p>{paragraph}</p>)}</div>{article.url&&<a class="text-button" href={article.url} target="_blank" rel="noopener noreferrer">{t("Consultar el sitio oficial ↗")}</a>}</div></div>
+  <div class="news-story-layout"><aside><p>B&B News</p><a href={localizePath('/contacto/',lang)}>{t("Contacto")}</a></aside><div><div class="news-story-copy" data-studio-text={JSON.stringify({collection:'academy_content',id:article.id,field:'body'})}>{storyBlocks(article.body).map(block=>block.kind==='heading'?<h2>{block.text}</h2>:<p>{block.text}</p>)}</div>{article.url&&article.url.replace(/\/$/,'')!=='https://www.bullandbear-academy.com'&&<a class="text-button" href={article.url} target="_blank" rel="noopener noreferrer">{t("Consultar el sitio oficial ↗")}</a>}</div></div>
+  <nav class="news-story-related" aria-label={t("Más historias")}><div><h2>{t("Más historias")}</h2><a class="text-button" href={localizePath('/noticias/',lang)}>{t("Todas las publicaciones")} ↗</a></div>{related.map(row=><a href={localizePath('/noticias/'+row.slug+'/',lang)}><span>{row.category}</span><h3>{row.title}</h3><span aria-hidden="true">↗</span></a>)}</nav>
  </article>
 </Layout>

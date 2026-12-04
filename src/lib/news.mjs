@@ -8,3 +8,4 @@ export function periodLabel(period,locale='es'){
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(period||''))return '';
  return new Intl.DateTimeFormat(locale==='zh'?'zh-Hans':locale==='pt'?'pt-BR':locale,{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(period+'-15T12:00:00Z'));
 }
+export function storyBlocks(body=''){return body.split(/\n\n+/).filter(Boolean).map(text=>text.startsWith('## ')?{kind:'heading',text:text.slice(3).trim()}:{kind:'paragraph',text});}
