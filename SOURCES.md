@@ -35,3 +35,9 @@ Pages importées : accueil, nosotros, trading-club, aprende-lo-fundamental-del-t
 Les calendriers historiques sont conservés dans les archives. Les futurs événements ajoutés dans le Studio utilisent une date explicite et sont distingués des événements passés selon le fuseau America/Mexico_City. Le domaine officiel et ses DNS restent indépendants de la livraison dev.
 
 Le bandeau vidéo visible au-dessus du Trading Club utilise la vidéo officielle https://www.youtube.com/watch?v=zT8i84q4kDk. Le réglage Elementor `background_video_link` a été confirmé dans une copie de la page source conservée dans le cache local du navigateur, la page d’origine présentant une boucle de redirection lors de la correction. La vidéo est maintenant lue dans la page, à son emplacement éditorial, et reste remplaçable dans le Studio.
+
+## Accueil complété — 3 décembre 2026
+
+Comparaison de l'accueil public avec les huit captures du Bureau fournies par Olivier. Le design éditorial de la nouvelle home et l'ordre de ses sections sont conservés. Les modalités de formation complètent les quatre colonnes existantes ; les six thèmes sont intégrés dans le bloc de demande de séance et les biographies condensées dans les cartes des six mentors. Le bandeau de nomination Rankia 2024 reste immédiatement après la formation. Le projet avec le Tecnológico de Monterrey est précisé dans sa section existante.
+
+La home conserve uniquement son visuel principal, les six portraits et sa vidéo. Les illustrations et le texte intégral importés du WordPress restent conservés dans le CMS et sont exclus du rendu de l'accueil pour éviter les répétitions. Les trois cartes éditoriales B&B News du nouveau design sont conservées. Les nouveaux textes disposent des sept traductions et des champs éditables habituels du Studio. La publication et la vérification restent sur `dev`.

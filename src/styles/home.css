@@ -1,0 +1,27 @@
+/* Enrich the existing editorial layout without importing the WordPress galleries. */
+.home-page .section-heading>p{font-size:.875rem;line-height:1.8}
+.home-page .feature-grid{gap:32px}
+.home-page .feature-grid article{transition:border-color .25s}
+.home-page .feature-grid article:hover{border-color:var(--orange)}
+.home-page .feature-grid h3{line-height:1.15}
+.home-page .feature-grid p{font-size:.875rem;line-height:1.85}
+.home-page .recognition{gap:40px}
+.home-page .recognition-copy{min-width:0}
+.home-page .recognition-credit{font-size:.875rem;letter-spacing:1.5px;margin-top:12px;color:#666}
+.home-page .recognition .text-button{white-space:nowrap}
+.home-page .editorial-copy p{font-size:.9375rem;line-height:1.85}
+.home-page .method-grid>div>p{font-size:.9375rem;line-height:1.85;max-width:380px}
+.home-page .news-grid>a{transition:transform .3s,box-shadow .3s}
+.home-page .news-grid>a:hover{transform:translateY(-5px);box-shadow:0 12px 30px #1616160a}
+.home-page .session-section .split>div>p{font-size:.9375rem;line-height:1.85}
+.home-session-topics{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);max-width:410px}
+.home-session-topics h3{font-family:var(--serif);font-size:1.625rem;font-weight:400;margin-bottom:16px}
+.home-session-topics ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.home-session-topics a{display:block;font-size:.875rem;line-height:1.6;padding-left:13px;border-left:1px solid var(--orange);text-underline-offset:4px}
+.home-session-topics a:hover{text-decoration:underline}
+.home-page .mentor-card>.mentor-bio{font-size:.875rem;line-height:1.8;margin-top:15px;max-width:340px}
+.home-page :is(.split,.method-grid,.section-heading,.recognition)>*{min-width:0}
+@media(max-width:1000px){.home-page .recognition{gap:25px;flex-wrap:wrap}.home-page .recognition .text-button{margin-left:auto}}
+@media(max-width:760px){.home-page .feature-grid{gap:30px 22px}.home-page .recognition{gap:22px}.home-page .recognition>div{flex:1;min-width:185px}.home-page .recognition .text-button{margin-left:0}.home-page .mentor-card>.mentor-bio{max-width:none}}
+@media(max-width:360px){.home-session-topics ul{grid-template-columns:1fr;gap:12px}.home-page .feature-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.home-page .news-grid>a,.home-page .feature-grid article{transition:none}.home-page .news-grid>a:hover{transform:none}}

@@ -275,5 +275,22 @@
   "{count} cursos (pocos)": "{count} corsi",
   "{count} cursos": "{count} corsi",
   "Hola, soy {name}. Quiero información sobre la formación de Bull & Bear Academy. Mi experiencia: {level}. Me interesa: {interest}. ¿Podrían orientarme sobre programas y disponibilidad para una sesión?": "Buongiorno, sono {name}. Vorrei informazioni sulla formazione di Bull & Bear Academy. La mia esperienza: {level}. Mi interessa: {interest}. Potreste orientarmi sui programmi e sulla disponibilità per una sessione?",
-  "Guerra de Traders": "Guerra de Traders"
+  "Guerra de Traders": "Guerra de Traders",
+  "Trading desde cero": "Trading da zero",
+  "Análisis fundamental": "Analisi fondamentale",
+  "Aprende en tiempo real, estés donde estés.": "Impara in tempo reale, ovunque tu sia.",
+  "Clases individuales y grupales personalizadas.": "Lezioni individuali e di gruppo personalizzate.",
+  "Diploma y certificado con tecnología Blockchain.": "Diploma e certificato con tecnologia Blockchain.",
+  "Orientación para la apertura de cuentas reales y cuentas fondeadas.": "Orientamento per l'apertura di conti reali e conti finanziati.",
+  "Asesoría para tu plan financiero personal.": "Consulenza per il tuo piano finanziario personale.",
+  "El trading no es sinónimo de Forex.": "Il trading non è sinonimo di Forex.",
+  "Los lives del Trading Club te acercan a estrategias prácticas y al proceso de toma de decisiones en los momentos clave del mercado.": "Le dirette del Trading Club ti avvicinano a strategie pratiche e al processo decisionale nei momenti chiave del mercato.",
+  "Temas que abordamos": "Argomenti che trattiamo",
+  "Además de la formación en trading y finanzas, la academia ha colaborado con el Tecnológico de Monterrey en una iniciativa que busca incentivar y fortalecer la cultura financiera en México.": "Oltre alla formazione nel trading e nella finanza, l’accademia ha collaborato con il Tecnológico de Monterrey in un’iniziativa che mira a incentivare e rafforzare la cultura finanziaria in Messico.",
+  "Economista por la UAM y trader profesional de Forex. Ha participado como Head Trader en BBVA Bancomer y Banco Santander Mexicano.": "Economista laureato all’UAM e trader professionista di Forex. Ha ricoperto il ruolo di Head Trader presso BBVA Bancomer e Banco Santander Mexicano.",
+  "Experiencia en acciones, deuda, divisas, portafolios, ETF y productos derivados, así como en la operación de inversiones alternativas.": "Esperienza in azioni, debito, valute, portafogli, ETF e prodotti derivati, तसे come nell’operatività di investimenti alternativi.",
+  "Trader especializado en futuros y gestión de inversiones. Como Family Office Manager, ha administrado capital privado con estrategias de inversión avanzadas.": "Trader specializzato in futures e gestione degli investimenti. Come Family Office Manager, ha gestito capitale privato con strategie di investimento avanzate.",
+  "Profesional del sector financiero especializado en criptomonedas, blockchain y tecnología Web3, con vocación por la educación financiera.": "Professionista del settore finanziario specializzato in criptovalute, blockchain e tecnologia Web3, con una vocazione per l’educazione finanziaria.",
+  "Trader con más de nueve años de experiencia, especializado en Elliott Wave y patrones armónicos. Ha colaborado como money manager con brokers de Reino Unido.": "Trader con oltre nove anni di esperienza, specializzato in Elliott Wave e pattern armonici. Ha collaborato come money manager con broker del Regno Unito.",
+  "Especialista en futuros CME y análisis mediante order flow, footprint chart, absorciones de liquidez y desequilibrios de órdenes.": "Specialista in futures CME e analisi tramite order flow, footprint chart, assorbimenti di liquidità e squilibri degli ordini."
 }
