@@ -8,7 +8,7 @@ const {all=false}=Astro.props;
 const Heading=all?'h1':'h2';
 const articles=newsArticles(lang),display=all?articles:articles.slice(0,3);
 const periods=[...new Set(display.map(articlePeriod).filter(Boolean))].sort().reverse();
-const categories=[...new Set(display.map(article=>article.category).filter(Boolean))];
+const categories=[...new Set(display.map((article,index)=>article.category).filter(Boolean))];
 ---
 <section id="bb-news" class:list={['academy-news','section-pad',{'academy-news-index':all}]} aria-labelledby="news-title" data-news-section>
  <div class="wrap">
@@ -23,7 +23,8 @@ const categories=[...new Set(display.map(article=>article.category).filter(Boole
    <label><span class="sr-only">{t("Todos los temas")}</span><select data-news-category aria-label={t("Todos los temas")}><option value="">{t("Todos los temas")}</option>{categories.map(category=><option value={category}>{category}</option>)}</select></label>
   </div>
   <p class="academy-news-order">{t("Más recientes")}</p>
-  <div class:list={['academy-news-grid',{'academy-news-grid-three':display.length>=3}]}>{display.map(article=><article class="academy-news-card" data-news-card data-period={articlePeriod(article)} data-category={article.category}>
+  <div class:list={['academy-news-grid',{'academy-news-grid-three':display.length>=3}]}>{display.map((article,index)=><article class="academy-news-card" data-news-card data-period={articlePeriod(article)} data-category={article.category}>
+   {article.image&&<a class="academy-news-cover" href={articlePath(article,lang)} aria-hidden="true" tabindex="-1"><img data-studio-image={JSON.stringify({collection:'academy_content',id:article.id})} src={article.image} alt="" width="1200" height="800" loading={all&&index===0?'eager':'lazy'} decoding="async"/><span class="academy-news-cover-index">{String(index+1).padStart(2,'0')}</span></a>}
    <div class="academy-news-card-body"><div class="academy-news-meta"><span>{article.category}</span>{articlePeriod(article)&&<time datetime={article.date||article.period}>{periodLabel(articlePeriod(article),lang)}</time>}</div><h3 data-studio-text={JSON.stringify({collection:'academy_content',id:article.id,field:'title'})}><a href={articlePath(article,lang)}>{article.title}</a></h3><p data-studio-text={JSON.stringify({collection:'academy_content',id:article.id,field:'value'})}>{article.value}</p><a class="academy-news-read" href={articlePath(article,lang)}>{t("Leer la historia")}<span aria-hidden="true">↗</span></a></div>
   </article>)}</div>
   <p class="academy-news-empty" data-news-empty role="status" hidden>{t("Sin publicaciones con estos filtros.")}</p>

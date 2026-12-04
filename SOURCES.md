@@ -69,3 +69,10 @@ La nouvelle présentation remonte le portrait et le texte officiel complet dans 
 La dernière capture du Bureau a été rapprochée du carrousel source : `web_202122025.jpg` et `l_verdadera_educacion_bull_and_bear_academy.jpg` sont les deux contenus uniques ; la répétition du premier et l'URL `.jpgg` ne constituent pas d'autres histoires. Seuls leurs textes sont restitués dans le blog. Le traitement typographique, la recherche et les filtres prennent l'agenda Kepler comme référence, sans reprendre les photos WordPress.
 
 Le modèle de publications de Suites Mine (`newsletter-publications.service.ts`, `newsletterPublications.ts`) sert de référence pour séparer brouillons privés et instantanés web. Le moteur de carte mentale commun (`frontend/src/components/mindmap`) est repris depuis le CRM Suites Mine avec son dessin libre et sa bibliothèque. Les actions de canal sont adaptées au Studio Bull, conformément au choix explicite d'Olivier. Le stockage, les sessions et les publications de Bull restent indépendants des autres espaces.
+
+
+## Rétablissement des visuels · 4 décembre 2026
+
+Les captures du Bureau `Screenshot 2026-12-04 at 10.39.43 AM` et `10.39.36 AM` ont montré que le retrait des affiches WordPress avait été interprété trop largement : la rubrique avait perdu toutes ses images. Les couvertures sont réintroduites dans les cartes, les articles et les mailings, avec des textes séparés et éditables.
+
+Le visuel de formation reprend `hero.webp` du nouveau site, sans changer l’original. La couverture de mentorat est une image conceptuelle générée avec imagegen, et ne représente aucun membre réel de l’équipe. Aucun des posters WordPress n’est utilisé. Les assets optimisés et le prompt sont documentés dans `docs/news-visuals.md`.

@@ -104,7 +104,7 @@ Référence de l'intégration : [authentification Buffer](https://developers.buf
 
 ## Blog, mailings et moteur O7 commun
 
-Le blog est accessible directement dans le menu public **B&B News**, dans l'accueil et sous `/noticias/` (`/<lang>/news/` dans les autres langues). Les cartes sont exclusivement typographiques : aucun poster WordPress n'est affiché. Recherche textuelle, filtre par sujet, filtre par mois, pages de lecture et histoires liées utilisent les mêmes fiches traduites du CMS. Le menu passe en mode mobile à 1200 px pour accueillir cette rubrique dans les huit langues.
+Le blog est accessible directement dans le menu public **B&B News**, dans l'accueil et sous `/noticias/` (`/<lang>/news/` dans les autres langues). Les cartes associent une couverture éditoriale et du texte HTML lisible : aucun poster WordPress n'est affiché. Les mêmes couvertures ouvrent les articles et accompagnent les sélections de mailing. Recherche textuelle, filtre par sujet, filtre par mois, pages de lecture et histoires liées utilisent les mêmes fiches traduites du CMS. Le menu passe en mode mobile à 1200 px pour accueillir cette rubrique dans les huit langues.
 
 La capture du Bureau `Screenshot 2026-12-04 at 12.15.37 AM` a été comparée au HTML source actualisé. Le carrousel comporte deux affiches uniques, un doublon et une URL `.jpgg` cassée. Les deux contenus uniques sont déjà récupérés ; aucun faux article supplémentaire ni nouvelle photographie de ces affiches n'a été ajouté.
 
@@ -117,3 +117,10 @@ La carte utilise maintenant les composants React communs à O7 et Suites Mine, c
 **Publicar edición en el blog** copie explicitement la sélection publiée dans une fiche d'article stable et traduite, puis demande le build dev. Les éditions deviennent des instantanés lisibles même si les articles sources évoluent ; republier une édition conserve son URL. Un article source archivé ne peut pas être inclus dans une nouvelle publication sans être retiré de la sélection. Aucune campagne n'est envoyée aux contacts automatiquement, et aucun compte CRM O7, Suites Mine ou Neurodiversa n'est modifié.
 
 Développement du moteur : `npm --prefix cms/studio/mindmap ci`, `npm --prefix cms/studio/mindmap run check`, puis `npm --prefix cms/studio run build:mindmap`. Le Dockerfile reconstruit ces assets dans une étape dédiée avec Node 22. La vérification Firefox utilise les vrais composants et un transport simulé pour tester dessin, rechargement, brouillon, édition, aperçu, export et publication, sans email ni publication sociale réels.
+
+
+## Couvertures éditoriales de B&B News
+
+Les deux articles récupérés disposent de couvertures par défaut dans `cms/studio/news-covers.mjs`. La formation reprend le visuel du taureau et de l’ours déjà approuvé sur le nouveau site. Le mentorat utilise une illustration photographique originale, générée avec imagegen et sans personne identifiable. Les images WebP de 1200 px font environ 100 Ko chacune. Le prompt et la provenance sont conservés dans `docs/news-visuals.md`.
+
+Une image choisie dans le CMS remplace toujours la couverture par défaut. L’éditeur d’article et le WYSIWYG proposent à nouveau le remplacement de couverture. Les deux valeurs par défaut sont appliquées à la lecture, sans écraser les fiches du CMS. Le rendu des mailings n’utilise que des images du site public ; les UUID uploadés sont résolus vers le nom `_cms` produit par le build. Publier en dev rend ces médias disponibles avant de diffuser le mailing. L’iframe d’aperçu permet les images de cette seule origine, sans scripts.

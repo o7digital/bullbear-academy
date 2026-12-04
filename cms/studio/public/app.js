@@ -2,7 +2,7 @@ import {createEditorialUI} from './editorial.js?v=20261204-o7';
 import {createVisualUI} from './visual.js';
 import {createSeoUI} from './seo.js';
 import {guidanceBadge} from './editor-guidance.js';
-import {createMediaUI} from './media-ui.js?v=20261204-o7';
+import {createMediaUI} from './media-ui.js?v=20261204-covers';
 import {videoDetails} from './media.js';
 const $=selector=>document.querySelector(selector);
 const state={session:null,records:[],section:'overview',editing:null,dirty:false};

@@ -37,7 +37,7 @@ export async function sendBufferDraft(social,connection,{unseal,query=bufferQuer
  social.remoteId=result.createPost.post.id;social.status='sent';social.updated=new Date().toISOString();await save();return social;
  }catch(error){social.status='uncertain';social.updated=new Date().toISOString();await save();throw error;}
 }
-export function createEditorial({load,save,owner,seal,unseal,query=bufferQuery,articles=async()=>[],writeArticle,website='https://bullbear-academy-dev.vercel.app'}){
+export function createEditorial({load,save,owner,seal,unseal,query=bufferQuery,articles=async()=>[],resolveCover,writeArticle,website='https://bullbear-academy-dev.vercel.app'}){
  return async(path,method,input,auth)=>{
  const stored=await load(auth),value=stored.value||{maps:[],social:[]};value.maps||=[];value.social||=[];value.drafts||=[];value.newsletters||=[];
  const persist=()=>save(auth,{value,revision:(stored.revision||0)+1,updated:new Date().toISOString()});
@@ -45,7 +45,7 @@ export function createEditorial({load,save,owner,seal,unseal,query=bufferQuery,a
  if(path==='/api/editorial/access'&&method==='GET')return {enabled:true,status:'STUDIO',canManage:false,contactEmail:'contacto@bullandbear-academy.com'};
  if(path==='/api/editorial/maps'&&method==='GET')return {maps:value.maps.map(m=>({...m,strokes:m.strokes||[]}))};
  if(path==='/api/editorial/drafts'&&method==='GET')return {drafts:value.drafts};
- if(path==='/api/editorial/newsletter/render'&&method==='GET'){const edition=value.newsletters.find(n=>n.id===input.id);if(!edition)throw fail('Edición no encontrada.',404);return renderNewsletter(edition,await articles(auth),website);}
+ if(path==='/api/editorial/newsletter/render'&&method==='GET'){const edition=value.newsletters.find(n=>n.id===input.id);if(!edition)throw fail('Edición no encontrada.',404);const rows=await articles(auth),covers=resolveCover?Object.fromEntries(await Promise.all(rows.filter(r=>edition.articleIds.includes(r.id)).map(async row=>[row.id,await resolveCover(auth,row)]))):{};return renderNewsletter(edition,rows,website,covers);}
  if(method!=='POST')throw fail('Ruta no disponible.',404);
  if(path==='/api/editorial/maps'){
  const current=value.maps.find(m=>m.id===input.id);if((current?.revision||0)!==input.revision)throw fail('El mapa cambió en otra sesión. Recarga antes de guardar.',409);if(!current&&value.maps.length>=50)throw fail('El espacio admite hasta 50 mapas.');const next=validateMap(input,current);value.maps=[next,...value.maps.filter(m=>m.id!==next.id)];await persist();return next;

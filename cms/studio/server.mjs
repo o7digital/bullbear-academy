@@ -10,6 +10,7 @@ import {previewPath,assetPath,annotatePreview,previewDocument,proxyCss} from './
 import {createSeoAccess} from './seo-access.mjs';
 import {saveSeo,seoSections} from './seo.mjs';
 import {createEditorial} from './editorial.mjs';
+import {withArticleCover,articleCover,publicCoverURL} from './news-covers.mjs';
 
 const env=process.env;
 const production=env.NODE_ENV==='production';
@@ -76,7 +77,7 @@ async function webhook(req,res){if(!stripe||!env.STRIPE_WEBHOOK_SECRET)throw fai
  json(res,200,{received:true});
 }
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.avif':'image/avif','.gif':'image/gif','.ttf':'font/ttf','.svg':'image/svg+xml'};
-const editorial=createEditorial({load:auth=>directus('/items/academy_editorial/workspace',auth.token),save:(auth,data)=>directus('/items/academy_editorial/workspace',auth.token,'PATCH',data),owner:async auth=>(await seoStatus(auth)).eligible,seal,unseal,website,articles:auth=>directus('/items/academy_content?filter[kind][_eq]=article&limit=-1',auth.token),writeArticle:(auth,input,current)=>saveRecord(input,current,auth.token)});
+const editorial=createEditorial({load:auth=>directus('/items/academy_editorial/workspace',auth.token),save:(auth,data)=>directus('/items/academy_editorial/workspace',auth.token,'PATCH',data),owner:async auth=>(await seoStatus(auth)).eligible,seal,unseal,website,articles:auth=>directus('/items/academy_content?filter[kind][_eq]=article&limit=-1',auth.token).then(rows=>rows.map(withArticleCover)),resolveCover:async(auth,row)=>{const image=articleCover(row);if(!/^[a-f0-9-]{36}$/i.test(image))return publicCoverURL(row,website);const meta=await directus('/files/'+image+'?fields=id,type,filesize,modified_on',auth.token);const ext={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/avif':'.avif'}[meta.type];if(!ext)return '';const hash=createHash('sha256').update(image+':'+meta.modified_on+':'+meta.filesize).digest('hex').slice(0,24);return new URL('/_cms/'+hash+ext,website).href;},writeArticle:(auth,input,current)=>saveRecord(input,current,auth.token)});
 const staticRoot=resolve(import.meta.dirname,'public');
 const server=createServer(async(req,res)=>{try{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('X-Frame-Options','DENY');
@@ -93,7 +94,7 @@ const server=createServer(async(req,res)=>{try{
  if(path.startsWith('/api/')){
   const auth=await session(req,res);const isAsset=path==='/api/preview-asset'||path.startsWith('/api/asset/');limit(req,isAsset?'asset':'api',isAsset?600:120);
   if(path==='/api/session'&&req.method==='GET'){const user=await directus('/users/me?fields=id,email,first_name,last_name',auth.token);return json(res,200,{user,sections,locales,preview:website,seoAccess:seoAccess.status(auth,seoEmails.includes(user.email?.toLowerCase())),payments:{configured:Boolean(stripe&&env.STRIPE_WEBHOOK_SECRET),enabled:Boolean(allowCheckout),mode:'test'},translation:Boolean(env.OPENAI_API_KEY)});}
-  if(path==='/api/editorial'||path.startsWith('/api/editorial/')){const input=req.method==='POST'?await body(req,512000):Object.fromEntries(url.searchParams);const preview=path==='/api/editorial/newsletter/preview'&&req.method==='GET';const result=await serialize(()=>editorial(preview?'/api/editorial/newsletter/render':path,req.method,input,auth));if(preview){res.setHeader('X-Frame-Options','SAMEORIGIN');res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(result.html);}return json(res,200,result);}
+  if(path==='/api/editorial'||path.startsWith('/api/editorial/')){const input=req.method==='POST'?await body(req,512000):Object.fromEntries(url.searchParams);const preview=path==='/api/editorial/newsletter/preview'&&req.method==='GET';const result=await serialize(()=>editorial(preview?'/api/editorial/newsletter/render':path,req.method,input,auth));if(preview){res.setHeader('X-Frame-Options','SAMEORIGIN');res.setHeader('Content-Security-Policy',`default-src 'none'; img-src ${new URL(website).origin}; style-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'`);res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(result.html);}return json(res,200,result);}
   if(path==='/api/logout'&&req.method==='POST'){seoAccess.lock(auth);await fetch(cms+'/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:auth.refresh})}).catch(()=>{});cookie(res,null);return json(res,200,{ok:true});}
   if(path==='/api/preview'&&req.method==='GET')return await preview(req,res,url,auth);
   if(path==='/api/preview-asset'&&req.method==='GET'){
@@ -120,7 +121,7 @@ const server=createServer(async(req,res)=>{try{
    }
    throw fail('Ruta no encontrada.',404);
   }
-  if(path==='/api/content'&&req.method==='GET')return json(res,200,{data:await directus('/items/academy_content?limit=-1&sort=sort,id',auth.token)});
+  if(path==='/api/content'&&req.method==='GET')return json(res,200,{data:(await directus('/items/academy_content?limit=-1&sort=sort,id',auth.token)).map(withArticleCover)});
   if(path==='/api/orders'&&req.method==='GET')return json(res,200,{data:await directus('/items/academy_orders?limit=100&sort=-id',auth.token)});
   const match=path.match(/^\/api\/content\/([\w-]{1,200})$/);
   if(match&&req.method==='PATCH'){const input=await body(req);const data=await serialize(async()=>saveRecord(input,await directus('/items/academy_content/'+match[1],auth.token),auth.token));return json(res,200,{data});}
