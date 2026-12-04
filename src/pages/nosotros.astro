@@ -1,10 +1,36 @@
 ---
-import AcademyContent from "../components/AcademyContent.astro";
-import { getLocale, translator, localizePath } from "../i18n/index";
-import Layout from "../layouts/Layout.astro";
-import Mentors from "../components/Mentors.astro";
-
-const lang = getLocale(Astro.url.pathname);
-const t = translator(lang);
+import AcademyContent from '../components/AcademyContent.astro';
+import {getLocale,translator,localizePath} from '../i18n/index';
+import {records,localized} from '../data/content';
+import source from '../../cms/source-content.json';
+import Layout from '../layouts/Layout.astro';
+import Mentors from '../components/Mentors.astro';
+import '../styles/about.css';
+const lang=getLocale(Astro.url.pathname),t=translator(lang);
+const founderId='bba-1dc0faf3cbb8d24974c607f98289';
+const historyId='bba-677adee7fc6633e3161fab19baa7';
+const portraitRow=records.find(row=>row.id===founderId);
+const originalPortrait='/assets/official/9f7f9ed1f4478611.png';
+const portrait=portraitRow?.image&&portraitRow.image!==originalPortrait?portraitRow.image:'/assets/carlos-reyes.webp';
+const historyRow=records.find(row=>row.id===historyId);
+const history=historyRow?localized(historyRow,lang).body:source.pages.find(page=>page.section==='nosotros')?.body;
+const paragraphs=(history||'').split(/\n+/).map(paragraph=>paragraph.trim()).filter(Boolean);
+const hasHeading=paragraphs.length>1&&paragraphs[0].length<70;
 ---
-<Layout title={t("Nosotros — Bull & Bear Academy")}><section class="page-hero wrap"><span class="eyebrow">{t("NUESTRA HISTORIA")}</span><h1>{t("Una visión.")}<br/><em>{t("Una comunidad.")}</em></h1></section><section class="section-pad wrap split"><div class="history-year">2014<span>{t("CIUDAD DE MÉXICO")}</span></div><div class="editorial-copy"><h2>{t("El comienzo de")}<br/>{t("una")} <em>{t("convicción.")}</em></h2><p>{t("Carlos Reyes fundó Bull & Bear Academy en 2014, en Ciudad de México, con la intención de impulsar una cultura de inversión y reunir a traders independientes alrededor de esa misión.")}</p><p>{t("Hoy, la academia presenta formación presencial y online, además de acompañamiento de profesionales de distintos mercados.")}</p><a class="text-button" href={localizePath("/tienda/", lang)}>{t("Conoce nuestros cursos ↗")}</a></div></section><Mentors/><AcademyContent section="nosotros"/></Layout>
+<Layout title={t("Nosotros — Bull & Bear Academy")}>
+ <section class="about-founder wrap" aria-labelledby="about-title">
+  <figure class="about-founder-figure">
+   <div class="about-founder-portrait"><img data-studio-image={JSON.stringify({collection:'academy_content',id:founderId})} src={portrait} width="1230" height="1536" alt="Carlos Reyes · Bull & Bear Academy" fetchpriority="high" decoding="async"/></div>
+   <figcaption><div><strong>Carlos Reyes</strong><span>{t("Fundador de Bull & Bear Academy")}</span></div><span class="about-founder-date">2014 <span aria-hidden="true">—</span> {t("CIUDAD DE MÉXICO")}</span></figcaption>
+  </figure>
+  <div class="about-founder-content">
+   <header><span class="eyebrow">{t("NUESTRA HISTORIA")}</span><h1 id="about-title">{t("Una visión.")}<br/><em>{t("Una comunidad.")}</em></h1></header>
+   <div class="about-history-copy" data-studio-text={JSON.stringify({collection:'academy_content',id:historyId,field:'body'})}>
+    {paragraphs.map((paragraph,index)=>hasHeading&&index===0?<h2>{paragraph}</h2>:<p>{paragraph}</p>)}
+   </div>
+   <a class="text-button" href={localizePath('/tienda/',lang)}>{t("Conoce nuestros cursos ↗")}</a>
+  </div>
+ </section>
+ <Mentors/>
+ <AcademyContent section="nosotros" excludedIds={[founderId,historyId]}/>
+</Layout>
