@@ -1,0 +1,8 @@
+import {readFile} from 'node:fs/promises';
+import {translateSpanish,targetLocales} from './studio/translations.mjs';
+import {hashSource,assertReady,validateRecord} from './studio/content.mjs';
+const base=process.env.DIRECTUS_URL,token=process.env.ADMIN_TOKEN;
+if(base!=='https://directus-dev-3e70.up.railway.app'||!token)throw Error('Use Bull dev only.');
+async function api(path,method='GET',body){const r=await fetch(base+path,{method,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('Event import '+r.status);return(await r.json()).data;}
+const archive=JSON.parse(await readFile('src/data/events.json','utf8')),existing=new Set((await api('/items/academy_content?fields=id&limit=-1')).map(row=>row.id));
+for(const seed of archive.events){if(existing.has(seed.id)){console.log('Existing event preserved:',seed.id);continue;}const {translations:ignored,id,...fields}=seed;validateRecord(fields);const keys=['title','body','value','category','location'];const translations=await translateSpanish(keys.map(key=>({key,value:seed[key]||''})),{key:process.env.OPENAI_API_KEY,model:process.env.TRANSLATION_MODEL});const row={...fields,id,translations,source_hash:hashSource(seed),source_notes:archive.source+' · Source posters show exact dates. iFX 2024: April 9–11. Money Expo 2023: May 24–25, 10:00–18:00 at Centro Citibanamex, Mexico City. The separate April 9–10 poster has no year and is not assigned a date.'};assertReady(row);await api('/items/academy_content','POST',row);console.log('Published archival event:',id);}

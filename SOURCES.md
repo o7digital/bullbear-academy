@@ -96,3 +96,9 @@ Les vidéos Forex initiale, Elliott Wave et Trading sin filtros sont également 
 Les captures du Bureau `11.36.03 AM`, `11.42.00 AM` et `11.49.18 AM` ont été examinées. Les deux captures avec accord coché affichent une erreur réelle. L'ancien service retourne 403 à l'identification depuis localhost, alors que le domaine de prévisualisation est reconnu. Le chat est raccordé à une instance Bull isolée du cœur Olivia 3.6 vérifié, avec une identité signée pour les adresses Bull autorisées et localhost. Le service utilise les contenus publics du nouveau site, garde les conversations dans sa propre base et conserve le relais Bull vers l'inbox et le formulaire de contact existants.
 
 La grille des webinars passe à deux colonnes dès 360 px pour éviter la longue succession de grandes cartes sur mobile. Les grands écrans restent sur trois colonnes, avec deux colonnes sur tablette et une seule sur les écrans de moins de 360 px.
+
+## Calendrier Eventos · 4 décembre 2026
+
+Les affiches de [Próximos eventos](https://www.bullandbear-academy.com/proximos-eventos/) donnent explicitement les dates suivantes : iFX EXPO LATAM, Mexico City, 9–11 avril 2024 (`a426a3ce62c9adb4.jpeg`) ; Money Expo México, Centro Citibanamex, 24–25 mai 2023, 10:00–18:00 (`1a8263e9845d6797.jpg`). Le fuseau du second est celui du lieu, America/Mexico_City. L'autre affiche iFX indique 9 et 10 avril sans année : elle n'est pas transformée en nouvelle date. Le logo Rankia ne constitue pas un événement daté. Ces médias et les textes source restent conservés dans le CMS ; ils ne sont plus empilés sous la page.
+
+Le calendrier reprend également les 13 fiches historiques de Trading Club déjà vérifiées, sans en créer de doublons. Les dates 2023–2026 sont présentées comme archives. Aucune séance future n'est inventée pour remplir le calendrier. Les modalités de formation de la page originale restent intégrées dans la présentation du nouveau site.

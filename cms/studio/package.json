@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test *.test.mjs",
-    "check": "node --check server.mjs && node --check preview.mjs && node --check seo.mjs && node --check seo-access.mjs && node --check public/app.js && node --check translations.mjs && node --check public/media.js && node --check public/media-ui.js && node --check public/visual-editor.js && node --check public/visual.js && node --check public/seo.js && node --check editorial.mjs && node --check public/editorial.js && node --check campaigns.mjs && node --check public/newsletters.js",
+    "check": "node --check server.mjs && node --check preview.mjs && node --check seo.mjs && node --check seo-access.mjs && node --check public/app.js && node --check translations.mjs && node --check public/media.js && node --check public/media-ui.js && node --check public/visual-editor.js && node --check public/visual.js && node --check public/seo.js && node --check editorial.mjs && node --check public/editorial.js && node --check campaigns.mjs && node --check public/newsletters.js && node --check public/calendar-model.js && node --check public/calendar-ui.js && node --check public/events.js",
     "build:mindmap": "npm --prefix mindmap run build"
   },
   "dependencies": {

@@ -1,0 +1,144 @@
+{
+  "source": "https://www.bullandbear-academy.com/proximos-eventos/",
+  "observed_on": "2026-12-04",
+  "events": [
+    {
+      "id": "event-ifx-expo-latam-2024",
+      "kind": "event",
+      "section": "eventos",
+      "status": "published",
+      "title": "iFX EXPO LATAM 2024",
+      "body": "Encuentro del sector financiero en Ciudad de México. Fechas recuperadas de la publicación original de la academia.",
+      "value": "",
+      "date": "2024-04-09",
+      "end_date": "2024-04-11",
+      "start_time": "",
+      "end_time": "",
+      "timezone": "",
+      "location": "Ciudad de México",
+      "category": "Expos y conferencias",
+      "image": "/assets/official/a426a3ce62c9adb4.jpeg",
+      "sort": 0,
+      "translations": {
+        "en": {
+          "title": "iFX EXPO LATAM 2024",
+          "body": "Financial industry gathering in Mexico City. Dates recovered from the academy's original publication.",
+          "value": "",
+          "category": "Expos and conferences",
+          "location": "Mexico City"
+        },
+        "ru": {
+          "title": "iFX EXPO LATAM 2024",
+          "body": "Встреча финансовой отрасли в Мехико. Даты восстановлены по оригинальной публикации академии.",
+          "value": "",
+          "category": "Выставки и конференции",
+          "location": "Мехико"
+        },
+        "zh": {
+          "title": "iFX EXPO LATAM 2024",
+          "body": "墨西哥城金融行业聚会。日期已根据学院原始发布内容恢复。",
+          "value": "",
+          "category": "博览会和会议",
+          "location": "墨西哥城"
+        },
+        "de": {
+          "title": "iFX EXPO LATAM 2024",
+          "body": "Treffen der Finanzbranche in Mexiko-Stadt. Daten aus der ursprünglichen Veröffentlichung der Akademie wiederhergestellt.",
+          "value": "",
+          "category": "Messen und Konferenzen",
+          "location": "Mexiko-Stadt"
+        },
+        "it": {
+          "title": "iFX EXPO LATAM 2024",
+          "body": "Incontro del settore finanziario a Città del Messico. Date recuperate dalla pubblicazione originale dell'accademia.",
+          "value": "",
+          "category": "Fiere e conferenze",
+          "location": "Città del Messico"
+        },
+        "fr": {
+          "title": "iFX EXPO LATAM 2024",
+          "body": "Rencontre du secteur financier à Mexico. Dates récupérées à partir de la publication originale de l'académie.",
+          "value": "",
+          "category": "Salons et conférences",
+          "location": "Mexico"
+        },
+        "pt": {
+          "title": "iFX EXPO LATAM 2024",
+          "body": "Encontro do setor financeiro na Cidade do México. Datas recuperadas da publicação original da academia.",
+          "value": "",
+          "category": "Feiras e conferências",
+          "location": "Cidade do México"
+        }
+      }
+    },
+    {
+      "id": "event-money-expo-mexico-2023",
+      "kind": "event",
+      "section": "eventos",
+      "status": "published",
+      "title": "Money Expo México 2023",
+      "body": "Encuentro celebrado en Centro Citibanamex. Horario publicado: de 10:00 a 18:00.",
+      "value": "",
+      "date": "2023-05-24",
+      "end_date": "2023-05-25",
+      "start_time": "10:00",
+      "end_time": "18:00",
+      "timezone": "America/Mexico_City",
+      "location": "Centro Citibanamex, Ciudad de México",
+      "category": "Expos y conferencias",
+      "image": "/assets/official/1a8263e9845d6797.jpg",
+      "sort": 1,
+      "translations": {
+        "en": {
+          "title": "Money Expo Mexico 2023",
+          "body": "Event held at Centro Citibanamex. Published hours: 10:00 to 18:00.",
+          "value": "",
+          "category": "Expos and conferences",
+          "location": "Centro Citibanamex, Mexico City"
+        },
+        "ru": {
+          "title": "Money Expo Mexico 2023",
+          "body": "Мероприятие, состоявшееся в Centro Citibanamex. Опубликованное время: с 10:00 до 18:00.",
+          "value": "",
+          "category": "Выставки и конференции",
+          "location": "Centro Citibanamex, Мехико"
+        },
+        "zh": {
+          "title": "Money Expo 墨西哥 2023",
+          "body": "活动在 Centro Citibanamex 举行。公布时间：10:00 至 18:00。",
+          "value": "",
+          "category": "展会和会议",
+          "location": "Centro Citibanamex，墨西哥城"
+        },
+        "de": {
+          "title": "Money Expo Mexiko 2023",
+          "body": "Veranstaltung im Centro Citibanamex. Veröffentliche Uhrzeit: 10:00 bis 18:00 Uhr.",
+          "value": "",
+          "category": "Messen und Konferenzen",
+          "location": "Centro Citibanamex, Mexiko-Stadt"
+        },
+        "it": {
+          "title": "Money Expo Messico 2023",
+          "body": "Evento tenutosi presso Centro Citibanamex. Orario pubblicato: dalle 10:00 alle 18:00.",
+          "value": "",
+          "category": "Expo e conferenze",
+          "location": "Centro Citibanamex, Città del Messico"
+        },
+        "fr": {
+          "title": "Money Expo Mexique 2023",
+          "body": "Événement organisé au Centro Citibanamex. Horaires publiés : de 10:00 à 18:00.",
+          "value": "",
+          "category": "Salons et conférences",
+          "location": "Centro Citibanamex, Mexico"
+        },
+        "pt": {
+          "title": "Money Expo México 2023",
+          "body": "Encontro realizado no Centro Citibanamex. Horário publicado: das 10:00 às 18:00.",
+          "value": "",
+          "category": "Expos e conferências",
+          "location": "Centro Citibanamex, Cidade do México"
+        }
+      }
+    }
+  ]
+}

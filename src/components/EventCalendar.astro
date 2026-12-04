@@ -1,0 +1,18 @@
+---
+import {getLocale,translator,localizePath,languageTags} from '../i18n/index';
+import {academyEvents} from '../data/calendar';
+import {calendarMarkup} from '../../cms/studio/public/calendar-ui.js';
+import '../../cms/studio/public/calendar.css';
+const lang=getLocale(Astro.url.pathname),t=translator(lang);
+const labels={previous:t("Mes anterior"),next:t("Mes siguiente"),today:t("Hoy"),month:t("Mes"),agenda:t("Agenda"),chooseMonth:t("Mes y año"),all:t("Todos los temas"),archive:t("Ir al archivo"),empty:t("No hay eventos publicados para este día."),emptyMonth:t("No hay eventos publicados en este mes."),details:t("Encuentros del día"),count:t("{count} eventos"),allDay:t("Todo el día"),more:t("+{count} más"),upcoming:t("Próximo"),past:t("Archivo"),info:t("Más información"),contact:t("Consultar con la academia"),last:t("Ver último encuentro"),noUpcoming:t("Las nuevas convocatorias aparecerán aquí cuando se publiquen."),upcomingCount:t("Próximos encuentros"),pastCount:t("Encuentros en el archivo")};
+const fields=['id','kind','status','title','body','value','date','end_date','start_time','end_time','timezone','location','category','image','url','duration'] as const;
+const rows=academyEvents(lang).map(row=>({...Object.fromEntries(fields.filter(key=>row[key]!=null).map(key=>[key,row[key]])),categoryLabel:t(row.category||'Encuentros')}));
+const options={locale:languageTags[lang],labels,contact:localizePath('/contacto/',lang)};
+const config=JSON.stringify({rows,options}).replace(/</g,'\\u003c');
+---
+<section class="events-calendar-section wrap" aria-labelledby="events-calendar-title"><div class="section-label"><span>{t("EL CALENDARIO DE LA ACADEMIA")}</span><span>BULL & BEAR ACADEMY</span></div><h2 class="events-calendar-title" id="events-calendar-title">{t("Encuentra tu")} <em>{t("próximo encuentro.")}</em></h2><div class="bb-calendar" data-academy-calendar set:html={calendarMarkup(rows,options)}></div><script type="application/json" data-calendar-config set:html={config}/><noscript><div class="events-nojs"><h2>{t("ARCHIVO DE SESIONES")}</h2>{rows.map(row=><article><time datetime={row.date}>{row.date}</time><h3>{row.title}</h3><p>{row.body}</p></article>)}</div></noscript></section>
+<script>
+ import {mountCalendar} from '../../cms/studio/public/calendar-ui.js';
+ const root=document.querySelector<HTMLElement>('[data-academy-calendar]'),config=document.querySelector('[data-calendar-config]');
+ if(root&&config){const {rows,options}=JSON.parse(config.textContent||'{}');mountCalendar(root,rows,options);}
+</script>

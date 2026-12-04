@@ -14,7 +14,7 @@ const dayFormat=new Intl.DateTimeFormat(languageTags[lang],{weekday:'short',time
  <div class="club-calendar-list">{events.map(row=><article class="club-calendar-row" data-club-event data-period={row.date.slice(0,7)} data-group={row.group}>
   <time datetime={row.date}><span>{dayFormat.format(new Date(row.date+'T12:00:00Z'))}</span>{dateFormat.format(new Date(row.date+'T12:00:00Z'))}</time>
   <div><h3 data-studio-text={JSON.stringify({collection:'academy_content',id:row.id,field:'title'})}>{row.title}</h3><p data-studio-text={JSON.stringify({collection:'academy_content',id:row.id,field:'body'})}>{row.body}</p></div>
-  <span class="club-event-time">{row.value}<small>{t("Online")} · {row.duration||'1 h'}</small></span><a href="https://www.youtube.com/channel/UC9wnSm8oPpYTOJOyTgS3DWA" target="_blank" rel="noopener noreferrer">{t("Ir al canal")} <span aria-hidden="true">↗</span></a>
+  <span class="club-event-time">{row.start_time||row.value}{row.end_time&&` – ${row.end_time}`}<small>{t("Online")} · {!row.end_time&&(row.duration||'1 h')}</small></span><a href="https://www.youtube.com/channel/UC9wnSm8oPpYTOJOyTgS3DWA" target="_blank" rel="noopener noreferrer">{t("Ir al canal")} <span aria-hidden="true">↗</span></a>
  </article>)}</div>
  <p class="club-calendar-empty" data-club-empty hidden role="status">{t("No hay sesiones en este período para el filtro seleccionado.")}</p>
  <p class="club-archive-note">{t("Sesiones anteriores. Para conocer las próximas fechas, consulta directamente con la academia.")}</p>
