@@ -1,0 +1,8 @@
+---
+import {getLocale,translator,localizePath} from '../i18n/index';
+import Session from './Session.astro';
+const lang=getLocale(Astro.url.pathname),t=translator(lang);
+const topics=[{title:t("Trading desde cero"),href:'/tienda/'},{title:t("Criptomonedas"),href:'/tienda/producto/curso-de-criptomonedas/'},{title:t("Forex"),href:'/tienda/producto/trading-con-forex/'},{title:t("Futuros y opciones"),href:'/tienda/producto/trading-con-futuros/'},{title:t("Finanzas personales"),href:'/tienda/producto/finanzas-personales/'},{title:t("Análisis fundamental"),href:'/tienda/producto/value-investing/'}];
+---
+<section class="webinar-learning"><div class="wrap"><div class="section-label"><span>{t("COMPLEMENTA TU FORMACIÓN")}</span><a href={localizePath('/tienda/',lang)}>{t("Cursos")} ↗</a></div><div class="webinar-learning-grid"><h2>{t("Más preguntas.")}<br/><em>{t("Más perspectiva.")}</em></h2><div><p>{t("Continúa tu formación con programas de trading, mentoría y acompañamiento adaptados a tu experiencia.")}</p><ul><li>{t("Cursos en vivo y online.")}</li><li>{t("Clases individuales y grupales personalizadas.")}</li><li>{t("Diploma y certificado con tecnología Blockchain.")}</li><li>{t("Orientación para la apertura de cuentas reales y cuentas fondeadas.")}</li><li>{t("Asesoría para tu plan financiero personal.")}</li></ul></div></div></div></section>
+<Session><div class="webinar-topics"><h3>{t("Temas que abordamos")}</h3><ul>{topics.map(topic=><li><a href={localizePath(topic.href,lang)}>{topic.title}</a></li>)}</ul></div></Session>

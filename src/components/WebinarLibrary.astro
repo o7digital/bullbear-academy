@@ -1,0 +1,42 @@
+---
+import {getLocale,translator} from '../i18n/index';
+import {webinars} from '../data/webinars';
+import {videoDetails} from '../../cms/studio/public/media.js';
+import VideoMedia from './VideoMedia.astro';
+import '../styles/webinars.css';
+const lang=getLocale(Astro.url.pathname),t=translator(lang),rows=webinars(lang);
+const categories=[...new Set(rows.map(row=>row.topic))];
+---
+<section class="webinar-library wrap" id="webinars" data-webinar-library aria-labelledby="webinars-title">
+ <div class="section-label"><span>{t("01 — WEBINARS")}</span><span>BULL & BEAR ACADEMY</span></div>
+ <div class="webinar-heading"><h2 id="webinars-title">{t("Aprende lo fundamental")}<br/><em>{t("del trading.")}</em></h2><p>{t("Conversaciones, análisis y sesiones completas del canal de la academia. Elige un tema y empieza a explorar.")}</p></div>
+ <div class="webinar-toolbar"><div class="webinar-filters" role="group" aria-label={t("Filtrar webinars")}><button type="button" data-webinar-filter="all" aria-pressed="true">{t("Todos")}</button>{categories.map(category=><button type="button" data-webinar-filter={category} aria-pressed="false">{t(category)}</button>)}</div><span class="webinar-count" aria-live="polite"><span data-webinar-count>{rows.length}</span> {t("webinars")}</span></div>
+ <div class="webinar-grid">{rows.map((row,index)=>{
+  const media=videoDetails(row.video);
+  return media&&<article class="webinar-card" data-webinar-card data-topic={row.topic}>
+   <a class="webinar-card-link" href={media.url} target="_blank" rel="noopener noreferrer" data-webinar-play={row.available?'embed':'reference'} data-webinar-title={row.title}>
+    <div class="webinar-cover">{row.image?<img src={row.image} data-studio-image={JSON.stringify({collection:'academy_content',id:row.id})} alt={row.title} width="480" height="360" loading="lazy"/>:<div class="webinar-cover-type"><span>BULL & BEAR ACADEMY</span><strong>{t(row.topic)}</strong><span>{t("ARCHIVO DE SESIONES")}</span></div>}<span class="webinar-play-icon" aria-hidden="true">{row.available?'▷':'↗'}</span><span class="webinar-index">{String(index+1).padStart(2,'0')}</span></div>
+    <div class="webinar-card-copy"><span class="webinar-topic">{t(row.topic)} <span aria-hidden="true">/</span> ES</span><h3 data-studio-text={JSON.stringify({collection:'academy_content',id:row.id,field:'title'})}>{row.title}</h3>{row.body&&<p data-studio-text={JSON.stringify({collection:'academy_content',id:row.id,field:'body'})}>{row.body}</p>}<span class="webinar-card-action">{row.available?t("Ver webinar"):t("Ver en YouTube")} <span data-studio-video={JSON.stringify({collection:'academy_content',id:row.id})} aria-hidden="true">↗</span></span></div>
+   </a>
+   <template><VideoMedia value={row.video} title={row.title} poster={row.image} studioId={row.id}/></template>
+  </article>;
+ })}</div>
+ <p class="webinar-empty" data-webinar-empty hidden role="status">{t("No hay webinars para este tema.")}</p>
+ <div class="webinar-library-foot"><p>{t("Videos en español. La disponibilidad de las grabaciones depende del canal de YouTube.")}</p><a class="text-button" href="https://www.youtube.com/channel/UC9wnSm8oPpYTOJOyTgS3DWA" target="_blank" rel="noopener noreferrer">{t("Abrir el canal de la academia ↗")}</a></div>
+ <dialog class="webinar-dialog" aria-labelledby="webinar-dialog-title"><div class="webinar-dialog-head"><span class="eyebrow">B&B · WEBINARS</span><button type="button" class="dialog-close" aria-label={t("Cerrar video")}>×</button></div><h2 id="webinar-dialog-title"></h2><div data-webinar-player></div><p>{t("Video en español")}</p></dialog>
+</section>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-webinar-library]').forEach(library=>{
+  const cards=[...library.querySelectorAll<HTMLElement>('[data-webinar-card]')],filters=[...library.querySelectorAll<HTMLButtonElement>('[data-webinar-filter]')];
+  filters.forEach(button=>button.addEventListener('click',()=>{let count=0;filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));cards.forEach(card=>{card.hidden=button.dataset.webinarFilter!=='all'&&card.dataset.topic!==button.dataset.webinarFilter;if(!card.hidden)count++;});const counter=library.querySelector('[data-webinar-count]');if(counter)counter.textContent=String(count);const empty=library.querySelector<HTMLElement>('[data-webinar-empty]');if(empty)empty.hidden=count>0;}));
+  const dialog=library.querySelector<HTMLDialogElement>('dialog')!,player=dialog.querySelector('[data-webinar-player]')!,title=dialog.querySelector('h2')!;
+  let trigger:HTMLAnchorElement|undefined;
+  library.querySelectorAll<HTMLAnchorElement>('[data-webinar-play="embed"]').forEach(link=>link.addEventListener('click',event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const template=link.closest('article')?.querySelector('template');if(!template)return;
+   event.preventDefault();trigger=link;title.textContent=link.dataset.webinarTitle||'';player.replaceChildren(template.content.cloneNode(true));dialog.showModal();document.body.classList.add('dialog-open');
+  }));
+  dialog.querySelector('button')?.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{player.replaceChildren();document.body.classList.remove('dialog-open');trigger?.focus();});
+ });
+</script>

@@ -1,0 +1,406 @@
+{
+  "source": "https://www.bullandbear-academy.com/aprende-lo-fundamental-del-trading/",
+  "observed_on": "2026-12-04",
+  "videos": [
+    {
+      "id": "bba-c310ed338ff8e39f3ffa8d99e620",
+      "kind": "media",
+      "section": "webinars",
+      "title": "Cómo empezar en el trading con Forex",
+      "body": "",
+      "value": "",
+      "video": "UvzUDnj5j3E",
+      "image": "/assets/webinars/UvzUDnj5j3E.webp",
+      "category": "Forex",
+      "sort": 0,
+      "available": true,
+      "translations": {
+        "en": {
+          "title": "How to start trading with Forex",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Как начать торговать на Forex",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "如何开始 Forex 交易",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Wie man mit dem Forex-Trading beginnt",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Come iniziare a fare trading con il Forex",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Comment commencer à trader le Forex",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Como começar a operar com Forex",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-aa49d32c041dd43df037b40db565",
+      "kind": "media",
+      "section": "webinars",
+      "title": "Antes de operar, aprende · Elliott Wave and Harmonic Patterns",
+      "body": "",
+      "value": "",
+      "video": "9nmnWVy2_C8",
+      "image": "/assets/webinars/9nmnWVy2_C8.webp",
+      "category": "Fundamentos",
+      "sort": 1,
+      "available": true,
+      "translations": {
+        "en": {
+          "title": "Before trading, learn · Elliott Wave and Harmonic Patterns",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Прежде чем торговать, изучите · Elliott Wave and Harmonic Patterns",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "在交易前先学习 · Elliott Wave and Harmonic Patterns",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Bevor du handelst, lerne · Elliott Wave and Harmonic Patterns",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Prima di operare, impara · Elliott Wave and Harmonic Patterns",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Avant de trader, apprenez · Elliott Wave and Harmonic Patterns",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Antes de operar, aprenda · Elliott Wave and Harmonic Patterns",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-02bcd285c57d7fd0aedf8de05d05",
+      "kind": "media",
+      "section": "webinars",
+      "title": "Trading sin filtros: separando mitos de realidades",
+      "body": "",
+      "value": "",
+      "video": "b1UJ9A4GTpg",
+      "image": "/assets/webinars/b1UJ9A4GTpg.webp",
+      "category": "Fundamentos",
+      "sort": 2,
+      "available": true,
+      "translations": {
+        "en": {
+          "title": "Trading without filters: separating myths from realities",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Трейдинг без фильтров: отделяя мифы от реальности",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "无滤镜交易：区分神话与现实",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Trading ohne Filter: Mythen von der Realität trennen",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading senza filtri: separare i miti dalla realtà",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sans filtres : séparer les mythes des réalités",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading sem filtros: separando mitos da realidade",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-36c8ef9b2abef465b6489d431b82",
+      "kind": "media",
+      "section": "webinars",
+      "title": "Crypto Training · Día 1",
+      "body": "",
+      "value": "",
+      "video": "x2o7wmir3Y4",
+      "image": "/assets/webinars/x2o7wmir3Y4.webp",
+      "category": "Criptomonedas",
+      "sort": 3,
+      "available": true,
+      "translations": {
+        "en": {
+          "title": "Crypto Training · Day 1",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Crypto Training · День 1",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "Crypto Training · 第1天",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Crypto Training · Tag 1",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Crypto Training · Giorno 1",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Crypto Training · Jour 1",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Crypto Training · Dia 1",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-4b3ff17b0a6c02c8f14b5cf58c1f",
+      "kind": "media",
+      "section": "webinars",
+      "title": "Crypto Training · Día 2",
+      "body": "",
+      "value": "",
+      "video": "9CYkfWrPc-I",
+      "image": "/assets/webinars/9CYkfWrPc-I.webp",
+      "category": "Criptomonedas",
+      "sort": 4,
+      "available": true,
+      "translations": {
+        "en": {
+          "title": "Crypto Training · Day 2",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Crypto Training · День 2",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "Crypto Training · 第2天",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Crypto Training · Tag 2",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Crypto Training · Giorno 2",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Crypto Training · Jour 2",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Crypto Training · Dia 2",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-d2cba84412ea8f6d8e1d082204f6",
+      "kind": "media",
+      "section": "webinars",
+      "title": "Crypto Training · Día 3",
+      "body": "",
+      "value": "",
+      "video": "bDzL1XuQb5A",
+      "image": "/assets/webinars/bDzL1XuQb5A.webp",
+      "category": "Criptomonedas",
+      "sort": 5,
+      "available": true,
+      "translations": {
+        "en": {
+          "title": "Crypto Training · Day 3",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Crypto Training · День 3",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "Crypto Training · 第3天",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Crypto Training · Tag 3",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Crypto Training · Giorno 3",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Crypto Training · Jour 3",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Crypto Training · Dia 3",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-ebb9511baeec3baa544b11ab5f6d",
+      "kind": "media",
+      "section": "webinars",
+      "title": "La guía al éxito para el trading profesional en Forex",
+      "body": "",
+      "value": "",
+      "video": "q1qjj6BkG_4",
+      "image": "",
+      "category": "Forex",
+      "sort": 6,
+      "available": false,
+      "translations": {
+        "en": {
+          "title": "The guide to success in professional Forex trading",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Путеводитель к успеху в профессиональной торговле на Forex",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "专业 Forex 交易成功指南",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Der Leitfaden zum Erfolg im professionellen Forex-Trading",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "La guida al successo nel trading professionale Forex",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Le guide du succès pour le trading Forex professionnel",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "O guia para o sucesso no trading profissional de Forex",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-07f7cd7d6b1824cdde51bee158a1",
+      "kind": "media",
+      "section": "webinars",
+      "title": "La guía al éxito para el trading profesional en Forex · Día 2",
+      "body": "",
+      "value": "",
+      "video": "ZPi7Me846OE",
+      "image": "",
+      "category": "Forex",
+      "sort": 7,
+      "available": false,
+      "translations": {
+        "en": {
+          "title": "The guide to success in professional Forex trading · Day 2",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Путеводитель к успеху в профессиональной торговле на Forex · День 2",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "专业 Forex 交易成功指南 · 第2天",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Der Leitfaden zum Erfolg im professionellen Forex-Trading · Tag 2",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "La guida al successo nel trading professionale Forex · Giorno 2",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Le guide du succès pour le trading Forex professionnel · Jour 2",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "O guia para o sucesso no trading profissional de Forex · Dia 2",
+          "body": "",
+          "value": ""
+        }
+      }
+    }
+  ]
+}
