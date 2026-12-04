@@ -15,11 +15,12 @@ const title=notice?.title||t("Aviso de privacidad");
 const split=title.lastIndexOf(' ');
 const parsed=parsePrivacyNotice(notice?.body||local?.body||'');
 const logoImage=records.find(row=>row.id==='site-logo')?.image||'/assets/logo-official.png';
+const watermarkImage=logoImage==='/assets/logo-official.png'?'/assets/logo-official-outline.svg':logoImage;
 const labels=[t("Datos personales"),t("Responsable"),t("Finalidades"),t("Protección de datos"),t("Derechos ARCO")];
 const displayText=(text:string)=>text.replace(/\[email[\s\u00a0]*protected\]/giu,privacyEmail);
 ---
 <Layout title={t("Aviso de privacidad — Bull & Bear Academy")} legal={true}>
- <div class="privacy-watermark" aria-hidden="true"><svg viewBox="0 0 132 90" focusable="false"><image href={logoImage} width="339" height="90"/></svg></div>
+ <div class="privacy-watermark" aria-hidden="true"><img src={watermarkImage} width="339" height="90" alt="" decoding="async"/></div>
  <div class="privacy-document wrap">
   <section class="privacy-hero" aria-labelledby="privacy-title">
    <p class="privacy-eyebrow">BULL & BEAR ACADEMY</p>
