@@ -1,7 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AcademyContent from '../components/AcademyContent.astro';
+import {contentFor,records} from '../data/content';
+import source from '../../cms/source-content.json';
 import {getLocale,translator} from '../i18n/index';
-const t=translator(getLocale(Astro.url.pathname));
+import {parsePrivacyNotice,privacyHeading,privacyEmail} from '../lib/privacy.mjs';
+import '../styles/privacy.css';
+const lang=getLocale(Astro.url.pathname);
+const t=translator(lang);
+const managed=contentFor('privacidad',lang,'page');
+const notice=managed.find(row=>row.id==='bba-d438102f801b69db280af714c69b')||managed[0];
+const local=source.pages.find(row=>row.section==='privacidad');
+const title=notice?.title||t("Aviso de privacidad");
+const split=title.lastIndexOf(' ');
+const parsed=parsePrivacyNotice(notice?.body||local?.body||'');
+const logoImage=records.find(row=>row.id==='site-logo')?.image||'/assets/logo-official.png';
+const labels=[t("Datos personales"),t("Responsable"),t("Finalidades"),t("Protección de datos"),t("Derechos ARCO")];
+const displayText=(text:string)=>text.replace(/\[email[\s\u00a0]*protected\]/giu,privacyEmail);
 ---
-<Layout title={t('Aviso de privacidad — Bull & Bear Academy')}><section class="page-hero wrap"><span class="eyebrow">BULL & BEAR ACADEMY</span><h1>{t('Aviso de privacidad')}</h1></section><AcademyContent section="privacidad"/></Layout>
+<Layout title={t("Aviso de privacidad — Bull & Bear Academy")} legal={true}>
+ <div class="privacy-watermark" aria-hidden="true"><svg viewBox="0 0 132 90" focusable="false"><image href={logoImage} width="339" height="90"/></svg></div>
+ <div class="privacy-document wrap">
+  <section class="privacy-hero" aria-labelledby="privacy-title">
+   <p class="privacy-eyebrow">BULL & BEAR ACADEMY</p>
+   <h1 id="privacy-title">{split<0?title:<>{title.slice(0,split)}<em>{title.slice(split+1)}</em></>}</h1>
+   <p class="privacy-intro">{t("Información sobre el tratamiento de tus datos personales y los medios para ejercer tus derechos.")}</p>
+   <div class="privacy-meta"><span>BULL & BEAR COFFEE TRADING ROOM & CLUB, S.A. DE C.V.</span><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a></div>
+  </section>
+  <div class="privacy-reading-layout">
+   <aside class="privacy-sidebar">
+    {parsed.sections.length>0&&<nav aria-label={t("En esta página")}>
+     <p class="privacy-eyebrow">{t("En esta página")}</p>
+     <ol>{parsed.sections.map((section,index)=><li><a href={`#${section.id}`}><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span>{labels[index]||privacyHeading(section.title,lang)}</a></li>)}</ol>
+    </nav>}
+    <div class="privacy-sidebar-contact"><p class="privacy-eyebrow">{t("Contacto")}</p><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a></div>
+   </aside>
+   <article class="privacy-copy" aria-label={title}>
+    <div class="privacy-preamble">{parsed.preamble.map(block=><p>{displayText(block.text)}</p>)}</div>
+    {parsed.sections.map((section,index)=><section id={section.id} aria-labelledby={`${section.id}-title`}>
+     <span class="privacy-section-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
+     <h2 id={`${section.id}-title`}>{privacyHeading(section.title,lang)}</h2>
+     {index===0?<><p>{displayText(section.blocks[0]?.text||'')}</p><ul>{section.blocks.slice(1).map(block=><li>{displayText(block.text)}</li>)}</ul></>:section.blocks.map(block=>block.kind==='heading'?<h3>{displayText(block.text)}</h3>:<p>{displayText(block.text)}</p>)}
+    </section>)}
+    <aside class="privacy-contact">
+     <span class="privacy-eyebrow">BULL & BEAR ACADEMY</span>
+     <h2>{t("Contacto")}</h2>
+     <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>
+     <address>{t("Insurgentes Sur 716, piso 8, ala poniente")}<br/>Col. Del Valle, Benito Juárez, C.P. 03103<br/>{t("CIUDAD DE MÉXICO")}</address>
+    </aside>
+   </article>
+  </div>
+ </div>
+ <AcademyContent section="privacidad" excludedIds={notice?[notice.id]:[]}/>
+</Layout>

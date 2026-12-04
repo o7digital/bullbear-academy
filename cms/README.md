@@ -85,3 +85,7 @@ Les tests `media.test.mjs` couvrent la normalisation des URL, les anciens upload
 ## Contenu de l’accueil
 
 Les compléments du 3 décembre 2026 utilisent les textes traduits et éditables habituels du Studio. La structure de la maquette est conservée : quatre colonnes de formation, bandeau Rankia, définition du trading, vidéo, Trading Club, trois cartes B&B News, demande de séance, mentors et projet Tec. Les thèmes figurent dans la demande de séance et les biographies détaillées dans les cartes des mentors de l’accueil. Les imports de la page WordPress et de ses illustrations restent dans le CMS sans être répétés en bas de l’accueil ; les autres ajouts éditoriaux restent visibles.
+
+## Présentation de la confidentialité
+
+La fiche de page de la rubrique Privacidad conserve le document complet et ses sept traductions. `src/lib/privacy.mjs` recompose ses paragraphes et ses cinq rubriques pour la page publique ; les mots du document restent conservés. Le formulaire de cette fiche permet toujours de modifier le texte complet. Les nouveaux libellés de sommaire et d’introduction sont des textes traduits de la même rubrique. Le filigrane reprend le logo officiel et l’en-tête clair devient sombre après défilement uniquement sur cette page.
