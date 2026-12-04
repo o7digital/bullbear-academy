@@ -50,7 +50,7 @@ Le document et ses traductions restent issus de la fiche Directus existante. Les
 
 Le filigrane complet est tracé en contours SVG depuis le canal alpha du fichier de l’en-tête `logo-official.png` (339 × 90), afin de rester net à grande taille et sur écran Retina. `logo-official-outline.svg` conserve la signature entière, y compris BULL&BEAR et ACADEMY. Si le logo de l’en-tête est remplacé dans le CMS, le filigrane utilise également ce nouveau fichier complet.
 
-La correction du 4 décembre 2026 reprend la sobriété de [La Casa Que Canta](https://www.lacasaquecanta.com/privacy-policy) : titre principal petit et gras, intertitres compacts et accès discret à l’accueil. Le menu principal, le bandeau de prévisualisation et l’ancien dégradé au défilement sont retirés de la page. Le filigrane complet et les textes juridiques sont conservés.
+La correction du 4 décembre 2026 reprend la sobriété de [La Casa Que Canta](https://www.lacasaquecanta.com/privacy-policy) : titre principal petit et gras, intertitres compacts et accès discret à l’accueil. Le menu principal et le bandeau de prévisualisation sont retirés de la page. Le voile supérieur Artimex est conservé séparément : 150 px de dégradé du noir à 50 % vers transparent après 50 px de défilement, à la descente comme à la remontée, sans réintroduire le menu. Le filigrane complet et les textes juridiques sont conservés.
 
 ## B&B News · restitution éditoriale
 
