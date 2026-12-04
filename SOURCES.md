@@ -102,3 +102,9 @@ La grille des webinars passe à deux colonnes dès 360 px pour éviter la longue
 Les affiches de [Próximos eventos](https://www.bullandbear-academy.com/proximos-eventos/) donnent explicitement les dates suivantes : iFX EXPO LATAM, Mexico City, 9–11 avril 2024 (`a426a3ce62c9adb4.jpeg`) ; Money Expo México, Centro Citibanamex, 24–25 mai 2023, 10:00–18:00 (`1a8263e9845d6797.jpg`). Le fuseau du second est celui du lieu, America/Mexico_City. L'autre affiche iFX indique 9 et 10 avril sans année : elle n'est pas transformée en nouvelle date. Le logo Rankia ne constitue pas un événement daté. Ces médias et les textes source restent conservés dans le CMS ; ils ne sont plus empilés sous la page.
 
 Le calendrier reprend également les 13 fiches historiques de Trading Club déjà vérifiées, sans en créer de doublons. Les dates 2023–2026 sont présentées comme archives. Aucune séance future n'est inventée pour remplir le calendrier. Les modalités de formation de la page originale restent intégrées dans la présentation du nouveau site.
+
+## Catalogue des cours · 4 décembre 2026
+
+Les douze montants affichés sur [la boutique originale](https://www.bullandbear-academy.com/tienda/) ont été rapprochés des champs `source_price` et `currency` déjà publiés dans le Studio. Le catalogue affiche ces valeurs MXN, la durée et le mentor sans recopier les montants dans le composant. Le mode sans CMS récupère les mêmes informations depuis l'import source local. Les liens des douze fiches et les filtres par domaine sont conservés.
+
+Les nouvelles couvertures sont des compositions SVG décoratives, avec une couleur par domaine. Elles ne représentent ni cotations ni performances réelles. Les titres restent du texte accessible et traduit ; les images originales et leur édition restent disponibles dans les fiches des cours. Les montants ne déclenchent aucun paiement et le catalogue ne change pas la configuration commerciale existante.

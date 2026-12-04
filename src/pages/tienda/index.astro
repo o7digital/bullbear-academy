@@ -1,10 +1,26 @@
 ---
 import { getLocale, translator, getCourses } from "../../i18n/index";
 import Layout from '../../layouts/Layout.astro';
+import CourseArtwork from '../../components/CourseArtwork.astro';
+import CoursePrice from '../../components/CoursePrice.astro';
+import '../../styles/catalog.css';
 
 const lang = getLocale(Astro.url.pathname);
 const t = translator(lang);
 const courses = getCourses(lang);
 const categories = ['Todos','Forex','Criptomonedas','Finanzas','Futuros','Opciones'];
 ---
-<Layout title={t("Cursos — Bull & Bear Academy")}><section class="page-hero wrap"><span class="eyebrow">{t("NUESTROS CURSOS")} · {courses.length} {t("PROGRAMAS")}</span><h1>{t("Encuentra tu")}<br/><em>{t("siguiente nivel.")}</em></h1><p>{t("Explora el catálogo y elige dónde quieres profundizar.")}</p></section><section class="wrap catalog-section"><div class="catalog-filters" role="group" aria-label={t("Filtrar cursos")}>{categories.map((c,i)=><button data-category={c} aria-pressed={i===0}>{t(c)}</button>)}</div><p id="course-count" aria-live="polite">{courses.length} {t("cursos")}</p><div class="catalog-grid">{courses.map((c,i)=><a class="catalog-card" href={c.url} data-course-category={c.category}><span class="course-meta">{t(c.category)}</span><span class="catalog-index">{String(i+1).padStart(2,'0')}</span><h2>{c.title}</h2><div><span>{c.duration}</span><span>{t("Explorar ↗")}</span></div></a>)}</div><p class="catalog-note">{t("Consulta precios, modalidades y disponibilidad en la ficha oficial de cada programa.")}</p></section></Layout>
+<Layout title={t("Cursos — Bull & Bear Academy")}>
+ <section class="page-hero wrap catalog-hero">
+  <span class="eyebrow">{t("NUESTROS CURSOS")} · {courses.length} {t("PROGRAMAS")}</span>
+  <div class="catalog-intro"><h1>{t("Encuentra tu")}<br/><em>{t("siguiente nivel.")}</em></h1><p>{t("Explora el catálogo y elige dónde quieres profundizar.")}</p></div>
+ </section>
+ <section class="wrap catalog-section course-catalog">
+  <div class="catalog-toolbar"><div class="catalog-filters" role="group" aria-label={t("Filtrar cursos")}>{categories.map((c,i)=><button type="button" data-category={c} aria-pressed={i===0}><i aria-hidden="true"></i>{t(c)}<span class="catalog-filter-count">{i===0?courses.length:courses.filter(course=>course.category===c).length}</span></button>)}</div><p id="course-count" aria-live="polite">{courses.length} {t("cursos")}</p></div>
+  <div class="catalog-grid">{courses.map(c=><a class="catalog-card" href={c.url} data-course-category={c.category}>
+   <div class="catalog-cover"><CourseArtwork category={c.category} variant={c.slug}/><span class="catalog-area">{t(c.category||'')}</span><span class="catalog-duration">{c.duration}</span></div>
+   <div class="catalog-card-body"><h2>{c.title}</h2>{c.mentor&&<p class="catalog-mentor"><span>{t("Mentor")}</span> {c.mentor}</p>}<div class="catalog-card-bottom"><CoursePrice value={c.source_price} currency={c.currency}/><span class="catalog-explore">{t("Explorar")}</span></div></div>
+  </a>)}</div>
+  <p class="catalog-note">{t('La academia confirma disponibilidad, fechas e inclusiones antes de la inscripción.')}</p>
+ </section>
+</Layout>

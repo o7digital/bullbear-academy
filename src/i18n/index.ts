@@ -6,7 +6,7 @@ import italian from './it.json';
 import french from './fr.json';
 import portuguese from './pt.json';
 import courses from '../data/courses.json';
-import { records, overrideCopy, localized } from '../data/content';
+import { records, overrideCopy, localized, courseContent } from '../data/content';
 import { locales, type Locale } from './locales';
 export { locales, languageNames, languageTags, type Locale } from './locales';
 
@@ -68,7 +68,7 @@ export function localizePath(pathname: string, locale: Locale): string {
 export function getCourses(locale: Locale) {
   const t = translator(locale);
   const managed = records.filter(row => row.kind === 'course');
-  const catalog = managed.length ? managed.map(row => ({...localized(row, locale), category:row.category, slug:row.id, official:row.url, url:`/tienda/producto/${row.id}/`})) : courses;
+  const catalog = managed.length ? managed.map(row => ({...localized(row, locale), category:row.category, slug:row.id, official:row.url, url:`/tienda/producto/${row.id}/`})) : courses.map(course=>({...courseContent(course.slug,locale),...course}));
   return catalog.map(course => ({
     ...course,
     title: t(course.title),

@@ -1,0 +1,37 @@
+---
+const {category='',variant=''}=Astro.props;
+const theme=({Forex:'forex',Criptomonedas:'crypto',Finanzas:'finance',Futuros:'futures',Opciones:'options'} as Record<string,string>)[category]||'forex';
+const alternate=[...variant].reduce((sum,c)=>sum+c.charCodeAt(0),0)%2===1;
+---
+<div class:list={['course-art',`course-art--${theme}`,{'course-art--alternate':alternate}]} aria-hidden="true">
+ <svg viewBox="0 0 480 260" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <g class="course-art-grid" stroke="currentColor" stroke-width=".7">
+   {[80,160,240,320,400].map(x=><path d={`M${x} 0V260`}/>)}
+   {[65,130,195].map(y=><path d={`M0 ${y}H480`}/>)}
+  </g>
+  {theme==='crypto'?<g stroke="currentColor">
+   <circle cx="240" cy="130" r="92" stroke-width="1.5"/><circle cx="240" cy="130" r="75" stroke-width=".8"/>
+   <ellipse cx="240" cy="130" rx="115" ry="40" transform="rotate(-35 240 130)" stroke-width="1.2"/>
+   <path d="M224 88V172M242 88V172M214 100H246C275 100 275 128 246 128H218M218 128H251C282 128 282 159 251 159H214" stroke-width="3"/>
+   <circle class="course-art-solid" cx="146" cy="189" r="7"/><circle class="course-art-solid" cx="332" cy="69" r="5"/>
+  </g>:theme==='finance'?<g stroke="currentColor" stroke-width="1.4">
+   <path d="M130 200V160H165V200M190 200V129H225V200M250 200V90H285V200M310 200V56H345V200"/>
+   <path d="M105 201H375M122 120C177 120 222 80 275 49"/><circle cx="275" cy="49" r="5" class="course-art-solid"/>
+   <circle cx="345" cy="56" r="25" stroke-width=".7"/>
+  </g>:theme==='options'?<g stroke="currentColor" stroke-width="1.7">
+   <path d="M95 185H385M145 218V47" opacity=".55"/>
+   <path d="M108 170H233L363 55" stroke-width="3"/><path d="M108 84L233 170H365" stroke-dasharray="5 7"/>
+   <circle cx="233" cy="170" r="10"/><circle cx="233" cy="170" r="3" class="course-art-solid"/>
+   <path d="M270 218V47" stroke-width=".7" opacity=".5"/>
+  </g>:theme==='futures'?<g stroke="currentColor" stroke-width="1.4">
+   <path d="M95 202H385M110 215V48M173 202V48M236 202V48M299 202V48M362 202V48" opacity=".4"/>
+   <path d="M110 178C162 178 148 113 205 113S253 66 302 66H362" stroke-width="3"/>
+   <path d="M110 178C174 194 218 150 264 149S324 115 362 113" stroke-dasharray="5 7"/>
+   <circle cx="205" cy="113" r="5" class="course-art-solid"/><circle cx="302" cy="66" r="5" class="course-art-solid"/>
+  </g>:<g stroke="currentColor" stroke-width="1.4">
+   {[{x:130,y:159,h:38},{x:174,y:125,h:48},{x:218,y:143,h:28},{x:262,y:94,h:55},{x:306,y:64,h:53},{x:350,y:79,h:25}].map((c,i)=><g><path d={`M${c.x} ${c.y-20}V${c.y+c.h+20}`}/><rect x={c.x-10} y={c.y} width="20" height={c.h} class:list={{'course-art-solid':i%3!==2}}/></g>)}
+   <path d="M103 217C168 213 226 198 269 159S323 118 381 115" stroke-width=".8"/>
+  </g>}
+  <path class="course-art-signature" d="M24 226V238H36M444 22H456V34" stroke="currentColor" stroke-width="1.3"/>
+ </svg>
+</div>

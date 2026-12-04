@@ -1,0 +1,10 @@
+---
+import {getLocale,translator,languageTags} from '../i18n/index';
+const {value,currency}=Astro.props;
+const lang=getLocale(Astro.url.pathname),t=translator(lang);
+const amount=Number(value);
+const valid=value!==undefined&&value!==null&&String(value).trim()!==''&&Number.isFinite(amount)&&amount>=0;
+const code=/^[A-Z]{3}$/.test(currency||'')?currency:'';
+const number=valid?new Intl.NumberFormat(lang==='es'?'es-MX':languageTags[lang],{...(code?{style:'currency',currency:code,currencyDisplay:'narrowSymbol'}:{}),minimumFractionDigits:0,maximumFractionDigits:2}).format(amount):'';
+---
+{valid?<span class="course-cost" data-course-price={value}><span class="course-cost-amount">{number}</span><span class="course-cost-currency">{code||t('Moneda por confirmar')}</span></span>:<span class="course-cost-unavailable">{t("Consultar con la academia")}</span>}
