@@ -1,0 +1,29 @@
+---
+import {getLocale,translator,localizePath,getCourses,languageTags} from '../i18n/index';
+import '../styles/contact-form.css';
+const {id='contact-page'}=Astro.props;
+const lang=getLocale(Astro.url.pathname),t=translator(lang),courses=getCourses(lang);
+const messages={sending:t("Enviando…"),error:t("No pudimos confirmar el envío. Tus datos siguen aquí; vuelve a intentarlo o escríbenos por email."),name:t("Escribe tu nombre."),message:t("Escribe tu mensaje.")};
+---
+<div class="contact-form-shell" data-contact-form-shell>
+ <form id={id} class="academy-contact-form" action="https://formspree.io/f/xdeznbjv" method="POST" data-academy-contact data-messages={JSON.stringify(messages)}>
+  <input type="hidden" name="subject" value="Bull & Bear Academy · Contacto"/>
+  <input type="hidden" name="_language" value={lang==='zh'?'zh-CN':languageTags[lang]}/>
+  <input type="hidden" name="language" value={lang}/>
+  <input type="hidden" name="source_page" value={Astro.url.pathname}/>
+  <div class="contact-honeypot" aria-hidden="true"><label for={`${id}-website`}>Website<input id={`${id}-website`} type="text" name="_gotcha" tabindex="-1" autocomplete="off"/></label></div>
+  <div class="contact-field"><label for={`${id}-name`}>{t("Nombre completo")} <span aria-hidden="true">*</span></label><input id={`${id}-name`} name="name" autocomplete="name" required maxlength="100"/><span class="contact-field-error" id={`${id}-name-error`} data-field-error="name" hidden>{t("Revisa este campo.")}</span></div>
+  <div class="contact-field-row">
+   <div class="contact-field"><label for={`${id}-email`}>{t("Correo electrónico")} <span aria-hidden="true">*</span></label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="254"/><span class="contact-field-error" id={`${id}-email-error`} data-field-error="email" hidden>{t("Revisa este campo.")}</span></div>
+   <div class="contact-field"><label for={`${id}-phone`}>{t("Teléfono (opcional)")}</label><input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" maxlength="40"/><span class="contact-field-error" id={`${id}-phone-error`} data-field-error="phone" hidden>{t("Revisa este campo.")}</span></div>
+  </div>
+  <div class="contact-field"><label for={`${id}-interest`}>{t("Curso o tema de interés")}</label><select id={`${id}-interest`} name="interest"><option value="Orientación">{t("Necesito orientación")}</option>{courses.map(course=><option value={course.slug}>{course.title}</option>)}<option value="Trading Club">Trading Club</option><option value="Otra consulta">{t("Otra consulta")}</option></select></div>
+  <div class="contact-field"><label for={`${id}-message`}>{t("Tu mensaje")} <span aria-hidden="true">*</span></label><textarea id={`${id}-message`} name="message" rows="4" required maxlength="5000" placeholder={t("Cuéntanos en qué podemos ayudarte.")}></textarea><span class="contact-field-error" id={`${id}-message-error`} data-field-error="message" hidden>{t("Revisa este campo.")}</span></div>
+  <label class="contact-agreement" for={`${id}-consent`}><input id={`${id}-consent`} name="consent" type="checkbox" value="contact_request" required/><span>{t("Acepto que Bull & Bear Academy me contacte para atender mi mensaje.")} <a href={localizePath('/aviso-de-privacidad/',lang)} target="_blank" rel="noopener noreferrer">{t("Aviso de privacidad")}</a></span></label>
+  <p class="contact-send-error" data-contact-error role="alert" tabindex="-1" hidden></p>
+  <button class="contact-submit" type="submit" data-contact-submit>{t("Enviar mensaje")}</button>
+  <button class="contact-verify" type="submit" data-contact-native hidden>{t("Completar la verificación y enviar")}</button>
+ </form>
+ <div class="contact-success" data-contact-success role="status" tabindex="-1" hidden><span class="contact-success-mark" aria-hidden="true">✓</span><h3>{t("Gracias por escribirnos.")}</h3><p>{t("Tu mensaje se ha enviado. El equipo de Bull & Bear Academy te responderá por email.")}</p><button class="contact-again" type="button" data-contact-again>{t("Enviar otro mensaje")}</button></div>
+</div>
+<script>import '../scripts/contact';</script>

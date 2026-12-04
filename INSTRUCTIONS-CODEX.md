@@ -35,7 +35,7 @@ Ce ZIP est autonome et n'embarque ni identifiant du Site privé ChatGPT, ni secr
 
 ## Fonctionnement et limites du mockup
 - La navigation est multipage et les douze fiches sont locales. Chaque fiche permet de consulter le programme sur la boutique officielle.
-- Le formulaire prépare un message WhatsApp localement. Aucune donnée n'est enregistrée, aucune demande n'est envoyée automatiquement. Le visiteur choisit d'ouvrir WhatsApp puis d'envoyer son message.
+- Le formulaire Contacto et les dialogues de contact envoient les demandes explicitement soumises vers l'endpoint Formspree fourni par Olivier (`https://formspree.io/f/xdeznbjv`). Nom, email, téléphone facultatif, formation souhaitée, message et accord de contact sont accompagnés de la langue et de la page source. La confirmation apparaît après une réponse positive du fournisseur ; une erreur conserve les saisies. Les boutons WhatsApp sont retirés, y compris le lien de secours de Charly, qui mène maintenant à Contacto.
 - Aucun paiement, compte élève, CRM, réservation, CMS ou collecte d'e-mail n'est connecté. Il faut définir ces intégrations avant un lancement commercial complet.
 - Les pages de vidéos renvoient aux canaux existants ; elles n'inventent pas de catalogue ni de nouvelles vidéos.
 - B&B News conserve sa position sur l'accueil. Les deux publications originales sont restituées sous forme d'articles archivés, gérés dans le Studio avec leurs traductions. Voir `cms/README.md` pour la carte éditoriale et les brouillons Buffer. Aucun faux article d'actualité n'est publié.

@@ -1,8 +1,9 @@
 ---
-import { getLocale, languageTags } from '../i18n/index';
+import { getLocale, languageTags, localizePath, translator } from '../i18n/index';
 import { oliviaCopy } from '../data/olivia';
 import '../styles/olivia.css';
 const lang = getLocale(Astro.url.pathname);
+const t=translator(lang);
 const copy = oliviaCopy[lang];
 ---
 <div class="olivia-widget" data-olivia data-version="3.6.0" data-availability="checking" data-language={lang} data-copy={JSON.stringify(oliviaCopy)}>
@@ -27,7 +28,7 @@ const copy = oliviaCopy[lang];
     </div>
     <div class="olivia-bottom">
       <p class="olivia-feedback" data-olivia-feedback role="status"></p>
-      <a class="olivia-contact" data-olivia-contact href="https://wa.me/525564304548" target="_blank" rel="noopener noreferrer" hidden><span data-olivia-text="contact">{copy.contact}</span> ↗</a>
+      <a class="olivia-contact" data-olivia-contact href={localizePath('/contacto/',lang)} hidden>{t("Formulario de contacto")}</a>
       <label class="olivia-consent"><input type="checkbox" data-olivia-consent/><span data-olivia-text="consent">{copy.consent}</span></label>
       <form class="olivia-form" data-olivia-form>
         <button class="olivia-mic" type="button" data-olivia-mic aria-label={copy.mic} hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button>

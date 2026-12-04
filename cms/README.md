@@ -4,6 +4,8 @@ Site de validation : https://bullbear-academy-dev.vercel.app. Studio éditorial 
 
 ## Connexion et édition
 
+Le formulaire public de Contacto et les dialogues « Hablemos de tu formación » utilisent Formspree (`https://formspree.io/f/xdeznbjv`), configuré à la demande d'Olivier. Leurs libellés, confirmations et erreurs sont traduits dans les huit langues et disponibles parmi les textes éditoriaux. Les messages sont envoyés à Formspree à la soumission explicite du visiteur ; cette intégration ne crée pas de fiche Directus. Le formulaire de demande dans Charly conserve son circuit existant. Les boutons WhatsApp du site sont supprimés.
+
 Le Studio s’ouvre sur **Editor visual · WYSIWYG**. Choisir une page ou une fiche de cours, puis modifier directement le texte dans son design réel. Les vues ordinateur, tablette et mobile et le bouton de vue préalable permettent de contrôler le résultat. Les liens et formulaires du site sont inactifs dans le canevas. Les changements non enregistrés sont signalés avant de quitter.
 
 - **Vert** : titres et textes éditables. **Guardar y traducir** enregistre les changements avec les sept traductions.
