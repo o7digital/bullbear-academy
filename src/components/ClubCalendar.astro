@@ -1,0 +1,32 @@
+---
+import {getLocale,translator,languageTags} from '../i18n/index';
+const {events}=Astro.props;
+const lang=getLocale(Astro.url.pathname),t=translator(lang);
+const months=[...new Set(events.map(row=>row.date.slice(0,7)))].sort().reverse();
+const monthFormat=new Intl.DateTimeFormat(languageTags[lang],{month:'long',year:'numeric',timeZone:'UTC'});
+const dateFormat=new Intl.DateTimeFormat(languageTags[lang],{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+const dayFormat=new Intl.DateTimeFormat(languageTags[lang],{weekday:'short',timeZone:'UTC'});
+---
+{events.length>0&&<section class="club-calendar wrap" id="club-calendar" data-club-calendar aria-labelledby="club-calendar-title">
+ <div class="section-label"><span>{t("03 — EL CALENDARIO")}</span><span>{t("ARCHIVO DE SESIONES")}</span></div>
+ <div class="club-section-heading"><h2 id="club-calendar-title">{t("Cada encuentro,")}<br/><em>{t("una perspectiva.")}</em></h2><p>{t("Consulta las fechas y los horarios publicados en el archivo de la academia.")}</p></div>
+ <div class="club-calendar-controls"><label>{t("Período")}<select data-club-month><option value="">{t("Todos los meses")}</option>{months.map(month=><option value={month}>{monthFormat.format(new Date(month+'-01T12:00:00Z'))}</option>)}</select></label><div class="club-calendar-filters" role="group" aria-label={t("Filtrar sesiones")}><button type="button" data-club-filter="all" aria-pressed="true">{t("Todos")}</button><button type="button" data-club-filter="swing" aria-pressed="false">Swing Trading</button><button type="button" data-club-filter="futures" aria-pressed="false">{t("Futuros")}</button></div></div>
+ <div class="club-calendar-list">{events.map(row=><article class="club-calendar-row" data-club-event data-period={row.date.slice(0,7)} data-group={row.group}>
+  <time datetime={row.date}><span>{dayFormat.format(new Date(row.date+'T12:00:00Z'))}</span>{dateFormat.format(new Date(row.date+'T12:00:00Z'))}</time>
+  <div><h3 data-studio-text={JSON.stringify({collection:'academy_content',id:row.id,field:'title'})}>{row.title}</h3><p data-studio-text={JSON.stringify({collection:'academy_content',id:row.id,field:'body'})}>{row.body}</p></div>
+  <span class="club-event-time">{row.value}<small>{t("Online")} · {row.duration||'1 h'}</small></span><a href="https://www.youtube.com/channel/UC9wnSm8oPpYTOJOyTgS3DWA" target="_blank" rel="noopener noreferrer">{t("Ir al canal")} <span aria-hidden="true">↗</span></a>
+ </article>)}</div>
+ <p class="club-calendar-empty" data-club-empty hidden role="status">{t("No hay sesiones en este período para el filtro seleccionado.")}</p>
+ <p class="club-archive-note">{t("Sesiones anteriores. Para conocer las próximas fechas, consulta directamente con la academia.")}</p>
+</section>}
+<script>
+ const calendar=document.querySelector<HTMLElement>('[data-club-calendar]');
+ if(calendar){
+  const month=calendar.querySelector<HTMLSelectElement>('[data-club-month]')!;
+  const filters=[...calendar.querySelectorAll<HTMLButtonElement>('[data-club-filter]')];
+  const rows=[...calendar.querySelectorAll<HTMLElement>('[data-club-event]')];let group='all';
+  const filter=()=>{let visible=0;rows.forEach(row=>{row.hidden=Boolean(month.value&&row.dataset.period!==month.value)||group!=='all'&&row.dataset.group!==group;if(!row.hidden)visible++;});const empty=calendar.querySelector<HTMLElement>('[data-club-empty]');if(empty)empty.hidden=visible>0;};
+  month.addEventListener('change',filter);
+  filters.forEach(button=>button.addEventListener('click',()=>{group=button.dataset.clubFilter!;filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));filter();}));
+ }
+</script>

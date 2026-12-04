@@ -1,0 +1,58 @@
+.club-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(35px,6vw,90px);align-items:center;padding-block:65px 95px}
+.club-hero-copy .eyebrow{font-size:11px;color:#777;margin-bottom:25px}
+.club-hero h1{font-family:var(--serif);font-size:clamp(80px,8.5vw,132px);font-weight:400;line-height:.95;letter-spacing:-3px}
+.club-hero h1 em{display:block;color:#b7430b;font-weight:400}
+.club-manifesto{font-size:clamp(20px,2vw,28px);line-height:1.55;margin-top:30px;letter-spacing:-.4px}
+.club-lede{font-size:16px;line-height:1.9;color:#666;max-width:470px;margin-top:22px}
+.club-hero .text-button{font-size:14px;min-height:44px;margin-top:24px}
+.club-identity{background:#181818;color:#eee;aspect-ratio:1/1.12;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:30px;position:relative;overflow:hidden}
+.club-identity::before{content:'';position:absolute;inset:18%;border:1px solid #ffffff0f;border-radius:50%;pointer-events:none}
+.club-identity img{width:76%;height:auto;max-height:380px;object-fit:contain;position:relative}
+.club-identity-top,.club-identity figcaption{display:flex;justify-content:space-between;gap:12px;width:100%;font-size:10px;letter-spacing:1.2px;line-height:1.6}
+.club-identity-top{color:#aaa}.club-identity figcaption{border-top:1px solid #ffffff24;padding-top:20px;letter-spacing:.5px;font-size:12px}
+.club-programs{padding-bottom:95px}
+.club-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;margin-block:42px}
+.club-section-heading h2{font-size:clamp(45px,4.8vw,68px);line-height:1.08;letter-spacing:-1.3px}
+.club-section-heading>p{font-size:15px;line-height:1.9;color:#777;max-width:350px}
+.club-program-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.club-program{background:#eaeae6;padding:32px 36px 0;border-top:2px solid #e25814;display:flex;flex-direction:column;min-width:0}
+.club-program :is(h3,dt,dd){overflow-wrap:anywhere}
+.club-program-futures{background:#202020;color:#f5f5f3}
+.club-program-meta{display:flex;justify-content:space-between;gap:15px;font-size:10px;letter-spacing:1px;line-height:1.8;color:#777}
+.club-program-meta>span:first-child span{color:#e25814;margin-inline:8px}.club-program-futures .club-program-meta{color:#bbb}
+.club-program h3{font-family:var(--serif);font-weight:400;font-size:clamp(38px,3.8vw,57px);line-height:1.05;letter-spacing:-.5px;margin-top:40px}
+.club-program-description{font-size:15px;line-height:1.8;color:#666;margin-top:18px;max-width:360px}.club-program-futures .club-program-description{color:#bbb}
+.club-program dl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:25px;margin:32px 0}
+.club-program dt{font-size:11px;color:#777;margin-bottom:10px}.club-program dd{margin:0;font-size:14px;line-height:1.65}.club-program-futures dt{color:#aaa}
+.club-program-link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c9c9c5;padding-block:21px;margin-top:auto;font-size:14px}.club-program-link span{font-size:25px;color:#e25814}.club-program-futures .club-program-link{border-color:#ffffff30}.club-program-link:hover{color:#b7430b}.club-program-futures .club-program-link:hover{color:#ef7b40}
+.club-archive-note{font-size:12px;line-height:1.9;color:#777;margin-top:23px}
+.club-library{background:#eaeae6;padding-block:85px 95px;scroll-margin-top:30px}
+.club-library-tabs{display:flex;gap:30px;border-bottom:1px solid #c9c9c5;flex-wrap:wrap;margin-bottom:30px}
+.club-library-tabs a{padding:15px 0;font-size:14px;line-height:1.5;border-bottom:2px solid transparent;margin-bottom:-1px}.club-library-tabs a[aria-selected=true]{border-bottom-color:#b7430b;color:#b7430b}
+.club-library-tabs a>span{font-size:10px;margin-left:12px;font-variant-numeric:tabular-nums;color:#777}
+.club-library-panel{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:35px;align-items:start;scroll-margin-top:30px;margin-bottom:25px}
+.club-screen{aspect-ratio:16/10;background:#161616;color:#fff;overflow:hidden;position:relative}
+.club-screen .published-video{height:100%;width:100%;border-radius:0;aspect-ratio:auto}
+.club-screen-intro{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:35px;position:relative;isolation:isolate;overflow:hidden}
+.club-screen-intro>img{position:absolute;right:-12%;top:2%;height:100%;width:70%;object-fit:contain;opacity:.13;z-index:-1}
+.club-screen-intro .eyebrow{color:#aaa;font-size:9px}.club-screen-intro h3{font-family:var(--serif);font-size:clamp(36px,4vw,62px);font-weight:400;max-width:85%;line-height:1.1;margin-top:30px}.club-screen-intro p{font-size:13px;line-height:1.8;color:#aaa;margin-top:20px;max-width:240px}
+.club-screen-caption{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #c9c9c5;padding-block:18px;font-size:13px;line-height:1.7}.club-screen-caption>span:last-child{font-size:9px;letter-spacing:1px;color:#777;flex-shrink:0;padding-top:3px}
+.club-source-note{font-size:12px;line-height:1.9;color:#777;margin-top:15px}
+.club-playlist{max-height:480px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b9b9b3 transparent;border-top:1px solid #c9c9c5;overscroll-behavior:contain}
+.club-playlist-item{border-bottom:1px solid #c9c9c5}
+.club-playlist-item>a{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;gap:12px;padding:18px 10px 18px 0;min-height:70px;font-size:14px;line-height:1.6;transition:background .2s}
+.club-playlist-item>a:hover,.club-playlist-item>a[aria-current]{background:#dfdfd8}.club-track-number{font-size:11px;color:#888;font-variant-numeric:tabular-nums}.club-track-action{color:#b7430b;font-size:22px}.club-track-title{overflow-wrap:anywhere}
+.club-calendar{padding-block:85px 95px}
+.club-calendar-controls{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;padding-bottom:25px;border-bottom:1px solid #c9c9c5}
+.club-calendar-controls label{display:flex;flex-direction:column;gap:10px;font-size:11px;color:#777}
+.club-calendar-controls select{appearance:auto;padding:12px 36px 12px 14px;border:1px solid #c9c9c5;background:transparent;color:#161616;font-size:14px;max-width:100%;text-transform:capitalize;min-height:44px;border-radius:0}
+.club-calendar-filters{display:flex;gap:10px;flex-wrap:wrap}
+.club-calendar-filters button{background:transparent;color:#777;padding:11px 16px;min-height:44px;border:1px solid #d8d8d2;font-size:13px}.club-calendar-filters button[aria-pressed=true]{background:#202020;color:white;border-color:#202020}
+.club-calendar-row{display:grid;grid-template-columns:155px minmax(0,1fr) 100px 100px;gap:25px;align-items:center;padding-block:27px;border-bottom:1px solid #d8d8d2}
+.club-calendar-row time{font-size:15px;line-height:1.8;text-transform:capitalize}.club-calendar-row time>span{display:block;font-size:11px;color:#777;letter-spacing:1px;text-transform:uppercase}
+.club-calendar-row h3{font-family:var(--serif);font-weight:400;line-height:1.15;font-size:30px;letter-spacing:-.2px}.club-calendar-row p{font-size:13px;color:#777;line-height:1.7;margin-top:8px}
+.club-event-time{font-size:19px;line-height:1.7;font-variant-numeric:tabular-nums}.club-event-time small{display:block;font-size:11px;color:#777}
+.club-calendar-row>a{font-size:12px;line-height:1.8;text-align:right}.club-calendar-row>a span{color:#b7430b;font-size:17px;margin-left:7px}.club-calendar-empty{padding-block:40px;font-size:15px;color:#777;line-height:1.8}
+@media(max-width:1050px){.club-hero{gap:35px}.club-identity{padding:23px}.club-hero h1{font-size:90px}.club-program{padding:26px 26px 0}.club-program-meta{font-size:9px}.club-section-heading{gap:35px}.club-section-heading>p{max-width:280px}.club-library-panel{gap:25px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.club-screen-intro{padding:25px}.club-calendar-row{grid-template-columns:135px minmax(0,1fr) 75px 90px;gap:18px}}
+@media(max-width:760px){.club-hero{grid-template-columns:1fr;padding-block:40px 60px;gap:40px}.club-hero h1{font-size:clamp(78px,17vw,120px)}.club-hero h1 em{display:inline}.club-manifesto{font-size:23px;margin-top:25px}.club-lede{font-size:15px}.club-identity{aspect-ratio:1.2/1;max-height:440px}.club-identity img{width:62%;max-height:275px;min-height:0;flex:1}.club-identity-top{font-size:9px}.club-identity figcaption{font-size:11px;padding-top:15px}.club-programs{padding-bottom:60px}.club-section-heading{display:block;margin-block:30px}.club-section-heading h2{font-size:clamp(40px,8vw,57px);letter-spacing:-.7px}.club-section-heading>p{margin-top:22px;max-width:470px;font-size:14px}.club-program-grid{grid-template-columns:1fr;gap:20px}.club-program h3{font-size:43px;margin-top:30px}.club-program-meta{flex-wrap:wrap}.club-program dl{margin-block:25px;gap:15px}.club-program dd{font-size:13px}.club-program-description{font-size:14px}.club-library,.club-calendar{padding-block:60px}.club-library-tabs{gap:10px 22px}.club-library-tabs a{font-size:13px;padding-block:13px}.club-library-tabs a>span{margin-left:7px}.club-library-panel{grid-template-columns:1fr;gap:25px}.club-screen{aspect-ratio:16/10}.club-screen-intro h3{font-size:clamp(34px,8vw,52px)}.club-screen-caption{gap:13px;flex-wrap:wrap}.club-screen-caption>span:last-child{font-size:8px}.club-playlist{max-height:340px}.club-playlist-item>a{padding-block:16px;font-size:13px;min-height:64px}.club-calendar-controls{align-items:flex-start;flex-direction:column;gap:20px}.club-calendar-controls label{width:100%}.club-calendar-filters{gap:7px}.club-calendar-filters button{padding-inline:12px;font-size:12px}.club-calendar-row{grid-template-columns:1fr auto;gap:15px 20px;padding-block:23px}.club-calendar-row time{grid-column:1;font-size:13px}.club-calendar-row time>span{display:inline;margin-right:8px;font-size:10px}.club-calendar-row>div{grid-column:1;grid-row:2}.club-calendar-row h3{font-size:28px}.club-calendar-row p{font-size:12px}.club-event-time{grid-column:2;grid-row:1;font-size:16px;text-align:right}.club-calendar-row>a{grid-column:2;grid-row:2;align-self:end;font-size:11px}.club-event-time small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.club-playlist-item>a{transition:none}}

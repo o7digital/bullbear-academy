@@ -1,0 +1,64 @@
+---
+import {getLocale,translator} from '../i18n/index';
+import {clubGroups} from '../data/trading-club';
+import {videoDetails} from '../../cms/studio/public/media.js';
+import VideoMedia from './VideoMedia.astro';
+const {videos,identity='/assets/trading-club/identity.webp'}=Astro.props;
+const lang=getLocale(Astro.url.pathname),t=translator(lang);
+const groups=clubGroups.map(group=>({...group,rows:videos.filter(row=>row.group===group.id)})).filter(group=>group.rows.length);
+---
+<section class="club-library" id="club-sessions" aria-labelledby="club-library-title" data-club-library>
+ <div class="wrap">
+  <div class="section-label"><span>{t("02 — LA VIDEOTECA")}</span><a href="https://www.youtube.com/channel/UC9wnSm8oPpYTOJOyTgS3DWA" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+  <div class="club-section-heading"><h2 id="club-library-title">{t("El análisis,")}<br/><em>{t("sesión a sesión.")}</em></h2><p>{t("Swing Trading, futuros y Tips trader. Las grabaciones del canal de la academia, reunidas en un solo lugar.")}</p></div>
+  <nav class="club-library-tabs" aria-label={t("Explorar las sesiones")}>{groups.map(group=><a id={`club-tab-${group.id}`} href={`#club-${group.id}`} data-club-tab={group.id}>{t(group.title)} <span>{String(group.rows.length).padStart(2,'0')}</span></a>)}</nav>
+  {groups.map(group=><div id={`club-${group.id}`} class="club-library-panel" data-club-panel={group.id}>
+   <div class="club-screen-column">
+    <div class="club-screen" data-club-screen>
+     <div class="club-screen-intro"><img src={identity} alt="" width="640" height="640" loading="lazy"/><span class="eyebrow">BULL & BEAR ACADEMY</span><h3>{t(group.title)}</h3><p>{t("Elige una sesión para abrir la grabación.")}</p></div>
+    </div>
+    <div class="club-screen-caption"><span data-club-current aria-live="polite">{t(group.title)}</span><span>{t("ARCHIVO DE SESIONES")}</span></div>
+    {group.id==='futures'&&<p class="club-source-note">{t("Las grabaciones de Futuros figuran en el archivo original. Su disponibilidad y acceso dependen del canal de YouTube.")}</p>}
+   </div>
+   <div class="club-playlist" aria-label={t(group.title)}>
+    {group.rows.map((row,index)=>{
+     const media=videoDetails(row.video);
+     return media&&<div class="club-playlist-item"><a href={media.url} target="_blank" rel="noopener noreferrer" data-club-play={row.available?'embed':'reference'} data-club-title={row.title}>
+      <span class="club-track-number">{String(index+1).padStart(2,'0')}</span><span class="club-track-title" data-studio-text={JSON.stringify({collection:'academy_content',id:row.id,field:'title'})}>{row.title}</span><span class="club-track-action" data-studio-video={JSON.stringify({collection:'academy_content',id:row.id})} aria-hidden="true">{row.available?'▷':'↗'}</span>
+     </a><template><VideoMedia value={row.video} title={row.title} poster={row.image} studioId={row.id}/></template></div>;
+    })}
+   </div>
+  </div>)}
+ </div>
+</section>
+<script>
+ const library=document.querySelector<HTMLElement>('[data-club-library]');
+ if(library){
+  const tabs=[...library.querySelectorAll<HTMLAnchorElement>('[data-club-tab]')];
+  const panels=[...library.querySelectorAll<HTMLElement>('[data-club-panel]')];
+  const placeholders=new Map(panels.map(panel=>[panel,panel.querySelector('[data-club-screen]')?.innerHTML||'']));
+  function activate(group:string){
+   if(!panels.some(panel=>panel.dataset.clubPanel===group))return;
+   tabs.forEach(tab=>{const active=tab.dataset.clubTab===group;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;});
+   panels.forEach(panel=>{panel.hidden=panel.dataset.clubPanel!==group;if(panel.hidden){const screen=panel.querySelector<HTMLElement>('[data-club-screen]');if(screen)screen.innerHTML=placeholders.get(panel)||'';const caption=panel.querySelector('[data-club-current]');if(caption)caption.textContent=screen?.querySelector('h3')?.textContent||'';panel.querySelectorAll('[aria-current]').forEach(item=>item.removeAttribute('aria-current'));}});
+  }
+  library.querySelector('.club-library-tabs')?.setAttribute('role','tablist');
+  tabs.forEach(tab=>{tab.setAttribute('role','tab');tab.setAttribute('aria-controls',`club-${tab.dataset.clubTab}`);});
+  panels.forEach(panel=>{panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',`club-tab-${panel.dataset.clubPanel}`);panel.tabIndex=0;});
+  tabs.forEach((tab,index)=>{
+   tab.addEventListener('click',event=>{event.preventDefault();activate(tab.dataset.clubTab!);history.replaceState(null,'',tab.hash);});
+   tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activate(tabs[next].dataset.clubTab!);tabs[next].focus();});
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-club-group-link]').forEach(link=>link.addEventListener('click',()=>activate(link.dataset.clubGroupLink!)));
+  const fromHash=()=>{const group=location.hash.replace('#club-','');if(panels.some(panel=>panel.dataset.clubPanel===group))activate(group);};
+  activate(panels[0]?.dataset.clubPanel||'');fromHash();addEventListener('hashchange',fromHash);
+  library.querySelectorAll<HTMLAnchorElement>('[data-club-play="embed"]').forEach(link=>link.addEventListener('click',event=>{
+   const panel=link.closest<HTMLElement>('[data-club-panel]'),template=link.parentElement?.querySelector('template'),screen=panel?.querySelector('[data-club-screen]');
+   if(!panel||!template||!screen)return;
+   event.preventDefault();screen.replaceChildren(template.content.cloneNode(true));
+   const caption=panel.querySelector('[data-club-current]');if(caption)caption.textContent=link.dataset.clubTitle||'';
+   panel.querySelectorAll('[data-club-play]').forEach(item=>item.removeAttribute('aria-current'));link.setAttribute('aria-current','true');
+   screen.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }));
+ }
+</script>

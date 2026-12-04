@@ -1,0 +1,2028 @@
+{
+  "videos": [
+    {
+      "id": "bba-5d47bdd6ce38d57375bfc17ab96a",
+      "group": "tips",
+      "title": "Tips trader · 01",
+      "video": "XrxbVLfdnpk",
+      "sort": 1,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Tips",
+      "translations": {
+        "en": {
+          "title": "Trader tips · 01",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Советы трейдера · 01",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "交易者提示 · 01",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Trader-Tipps · 01",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Consigli del trader · 01",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Conseils de trader · 01",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Dicas do trader · 01",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-94ee8622b8c74bacc824a1b914c8",
+      "group": "tips",
+      "title": "Curso de trading con Order Flow",
+      "video": "poM4RoK50Wo",
+      "sort": 2,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Tips",
+      "translations": {
+        "en": {
+          "title": "Order Flow trading course",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Курс по трейдингу с Order Flow",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "Order Flow交易课程",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Trading-Kurs mit Order Flow",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Corso di trading con Order Flow",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Cours de trading avec Order Flow",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Curso de trading com Order Flow",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-5aa208fc97d155f5902965cf5d6b",
+      "group": "tips",
+      "title": "Tips trader · 03",
+      "video": "2a__rs8kUiE",
+      "sort": 3,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Tips",
+      "translations": {
+        "en": {
+          "title": "Trader tips · 03",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Советы трейдера · 03",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "交易者提示 · 03",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Trader-Tipps · 03",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Consigli del trader · 03",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Conseils de trader · 03",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Dicas do trader · 03",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-41ea3a401719a0522379fbcfbb82",
+      "group": "tips",
+      "title": "Tips trader · 04",
+      "video": "g8AXhBrw7QQ",
+      "sort": 4,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Tips",
+      "translations": {
+        "en": {
+          "title": "Trader tips · 04",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Советы трейдера · 04",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "交易者提示 · 04",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Trader-Tipps · 04",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Consigli del trader · 04",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Conseils de trader · 04",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Dicas do trader · 04",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-ee1d9765cd2ba3105b997126e299",
+      "group": "tips",
+      "title": "Howard Marks · Tips trader",
+      "video": "CPPuBHlobig",
+      "sort": 5,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Tips",
+      "translations": {
+        "en": {
+          "title": "Howard Marks · Trader tips",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Howard Marks · Советы трейдера",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "Howard Marks · 交易者提示",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Howard Marks · Trader-Tipps",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Howard Marks · Consigli del trader",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Howard Marks · Conseils de trader",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Howard Marks · Dicas do trader",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-dd6782b8b5b7a93fa5d339d412b8",
+      "group": "tips",
+      "title": "Tips trader · 06",
+      "video": "qNkL77NzvAc",
+      "sort": 6,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Tips",
+      "translations": {
+        "en": {
+          "title": "Trader tips · 06",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Советы трейдера · 06",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "交易者提示 · 06",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Trader-Tipps · 06",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Consigli del trader · 06",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Conseils de trader · 06",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Dicas do trader · 06",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-76d9ad399319a52f57c00d2e27ac",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 01",
+      "video": "7hqJibUXJqQ",
+      "sort": 1,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 01",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 01",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 01",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 01",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 01",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 01",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 01",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-8648e4d90aa9257fc28920f9f003",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 02",
+      "video": "ApBs0g4BMcg",
+      "sort": 2,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 02",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 02",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 02",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 02",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 02",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 02",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 02",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-9d5c442e0594a628592a084cd498",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 03",
+      "video": "Mr7DuZ4F_9g",
+      "sort": 3,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 03",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 03",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 03",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 03",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 03",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 03",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 03",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-4238361d4c326529318fc31f3f44",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 04",
+      "video": "ZXa9QbqV0Fw",
+      "sort": 4,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 04",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 04",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 04",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 04",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 04",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 04",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 04",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-0a2680225438bcfdb4e9525f0e58",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 05",
+      "video": "-wks5cH4tfg",
+      "sort": 5,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 05",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 05",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 05",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 05",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 05",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 05",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 05",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-4820de737269f3f923900271bb31",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 06",
+      "video": "vz2V1saAF94",
+      "sort": 6,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 06",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 06",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 06",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 06",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 06",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 06",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 06",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-21d25d36e27a06dba85c39239869",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 07",
+      "video": "zwkyBUhOyhk",
+      "sort": 7,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 07",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 07",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 07",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 07",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 07",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 07",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 07",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-c4db54450562a2754ea357230b40",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 08",
+      "video": "KEryc2DjQ2E",
+      "sort": 8,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 08",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 08",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 08",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 08",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 08",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 08",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 08",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-b19c780e70e26bc673ba78b33c5e",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 09",
+      "video": "7KmPhknf0XE",
+      "sort": 9,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 09",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 09",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 09",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 09",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 09",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 09",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 09",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-3d9b3efdcfaf9fd933017bb0ac50",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 10",
+      "video": "-Is3Vw1HGKs",
+      "sort": 10,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 10",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 10",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 10",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 10",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 10",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 10",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 10",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-e3dc433e8c07724484fc915cd235",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 11",
+      "video": "UJIj40ZMSj4",
+      "sort": 11,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 11",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 11",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 11",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 11",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 11",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 11",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 11",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-bddcc52a49092eddd25d814d1c07",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 12",
+      "video": "06RDFRm0Oxw",
+      "sort": 12,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 12",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 12",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 12",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 12",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 12",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 12",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 12",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-0f9524886966ef8b0261cb635d02",
+      "group": "swing",
+      "title": "Forex · Swing Trading · 13",
+      "video": "Pxr1sAwGW8c",
+      "sort": 13,
+      "available": true,
+      "body": "",
+      "value": "",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Forex · Swing Trading · 13",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Форекс · Свинговая торговля · 13",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "外汇 · 波段交易 · 13",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Forex · Swing Trading · 13",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Forex · Swing Trading · 13",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Forex · Swing Trading · 13",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Forex · Swing Trading · 13",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-ab08c3d1ce456d023674b8ee794c",
+      "group": "futures",
+      "title": "Trading de futuros · 01",
+      "video": "zDmlBfqw1v4",
+      "sort": 1,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures trading · 01",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 01",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 01",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 01",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 01",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur les futures · 01",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 01",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-3d3de6bd09f97d98a839cb27d02b",
+      "group": "futures",
+      "title": "Trading de futuros · 02",
+      "video": "t1tpKpBCmNU",
+      "sort": 2,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 02",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 02",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 02",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 02",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 02",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 02",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 02",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-825422ea837675bb8b4dbcc1ebc2",
+      "group": "futures",
+      "title": "Trading de futuros · 03",
+      "video": "Vcm5t39uwNk",
+      "sort": 3,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 03",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 03",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 03",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 03",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 03",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 03",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 03",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-241db6f224aff429406d4e3ab796",
+      "group": "futures",
+      "title": "Trading de futuros · 04",
+      "video": "1AFWeQBOlxY",
+      "sort": 4,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 04",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 04",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 04",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 04",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 04",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 04",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 04",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-ab213edf324978d1ce86c9729bf8",
+      "group": "futures",
+      "title": "Trading de futuros · 05",
+      "video": "w3kTJFjNrxM",
+      "sort": 5,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 05",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 05",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 05",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 05",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 05",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 05",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 05",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-7fe16fe8844d4eb51fe402d45e26",
+      "group": "futures",
+      "title": "Trading de futuros · 06",
+      "video": "T0uk6km7xWw",
+      "sort": 6,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 06",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 06",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 06",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 06",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 06",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 06",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 06",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-9d702b37bee18eec2d930d405e7a",
+      "group": "futures",
+      "title": "Trading de futuros · 07",
+      "video": "jpto5HwOhBQ",
+      "sort": 7,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 07",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 07",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 07",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 07",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 07",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 07",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 07",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-b41a97512f5549e186f0ab05b1c0",
+      "group": "futures",
+      "title": "Trading de futuros · 08",
+      "video": "gZqju8o1N18",
+      "sort": 8,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 08",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 08",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 08",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 08",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 08",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 08",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 08",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-78ff5a8125b9e89b9df9eca3f932",
+      "group": "futures",
+      "title": "Trading de futuros · 09",
+      "video": "ESnqMFxgnNA",
+      "sort": 9,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 09",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 09",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 09",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 09",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 09",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 09",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 09",
+          "body": "",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "bba-db257ff493793dbf3d8ffdbbbf91",
+      "group": "futures",
+      "title": "Trading de futuros · 10",
+      "video": "Dw_iO_o7Uws",
+      "sort": 10,
+      "available": false,
+      "body": "",
+      "value": "",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "Futures Trading · 10",
+          "body": "",
+          "value": ""
+        },
+        "ru": {
+          "title": "Торговля фьючерсами · 10",
+          "body": "",
+          "value": ""
+        },
+        "zh": {
+          "title": "期货交易 · 10",
+          "body": "",
+          "value": ""
+        },
+        "de": {
+          "title": "Futures-Trading · 10",
+          "body": "",
+          "value": ""
+        },
+        "it": {
+          "title": "Trading sui futures · 10",
+          "body": "",
+          "value": ""
+        },
+        "fr": {
+          "title": "Trading sur futures · 10",
+          "body": "",
+          "value": ""
+        },
+        "pt": {
+          "title": "Trading de futuros · 10",
+          "body": "",
+          "value": ""
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-01-01",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-01-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-06-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-08-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-13-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-15-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-20-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-22-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-27-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2026-01-29-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2025-11-03",
+      "group": "futures",
+      "time": "08:30",
+      "id": "club-archive-2025-11-03-futures",
+      "title": "TC: Futuros",
+      "body": "Trading de Futuros en Vivo",
+      "value": "08:30",
+      "duration": "1 h",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "TC: Futures",
+          "body": "Live Futures Trading",
+          "value": "08:30"
+        },
+        "ru": {
+          "title": "TC: Фьючерсы",
+          "body": "Живая торговля фьючерсами",
+          "value": "08:30"
+        },
+        "zh": {
+          "title": "TC：期货",
+          "body": "实时期货交易",
+          "value": "08:30"
+        },
+        "de": {
+          "title": "TC: Futures",
+          "body": "Live-Futures-Trading",
+          "value": "08:30"
+        },
+        "it": {
+          "title": "TC: Futures",
+          "body": "Trading sui Futures in Diretta",
+          "value": "08:30"
+        },
+        "fr": {
+          "title": "TC : Futures",
+          "body": "Trading de futures en direct",
+          "value": "08:30"
+        },
+        "pt": {
+          "title": "TC: Futuros",
+          "body": "Trading de Futuros ao Vivo",
+          "value": "08:30"
+        }
+      }
+    },
+    {
+      "date": "2025-11-06",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2025-11-06-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    },
+    {
+      "date": "2025-11-10",
+      "group": "futures",
+      "time": "08:30",
+      "id": "club-archive-2025-11-10-futures",
+      "title": "TC: Futuros",
+      "body": "Trading de Futuros en Vivo",
+      "value": "08:30",
+      "duration": "1 h",
+      "category": "Futuros",
+      "translations": {
+        "en": {
+          "title": "TC: Futures",
+          "body": "Live Futures Trading",
+          "value": "08:30"
+        },
+        "ru": {
+          "title": "TC: Фьючерсы",
+          "body": "Живая торговля фьючерсами",
+          "value": "08:30"
+        },
+        "zh": {
+          "title": "TC：期货",
+          "body": "实时期货交易",
+          "value": "08:30"
+        },
+        "de": {
+          "title": "TC: Futures",
+          "body": "Live-Futures-Trading",
+          "value": "08:30"
+        },
+        "it": {
+          "title": "TC: Futures",
+          "body": "Trading sui Futures in Diretta",
+          "value": "08:30"
+        },
+        "fr": {
+          "title": "TC : Futures",
+          "body": "Trading de futures en direct",
+          "value": "08:30"
+        },
+        "pt": {
+          "title": "TC: Futuros",
+          "body": "Trading de Futuros ao Vivo",
+          "value": "08:30"
+        }
+      }
+    },
+    {
+      "date": "2025-11-13",
+      "group": "swing",
+      "time": "13:00",
+      "id": "club-archive-2025-11-13-swing",
+      "title": "Swing Trading",
+      "body": "Estrategias de Swing Trading",
+      "value": "13:00",
+      "duration": "1 h",
+      "category": "Swing",
+      "translations": {
+        "en": {
+          "title": "Swing Trading",
+          "body": "Swing Trading Strategies",
+          "value": "13:00"
+        },
+        "ru": {
+          "title": "Свинг-трейдинг",
+          "body": "Стратегии свинг-трейдинга",
+          "value": "13:00"
+        },
+        "zh": {
+          "title": "波段交易",
+          "body": "波段交易策略",
+          "value": "13:00"
+        },
+        "de": {
+          "title": "Swing-Trading",
+          "body": "Swing-Trading-Strategien",
+          "value": "13:00"
+        },
+        "it": {
+          "title": "Swing Trading",
+          "body": "Strategie di Swing Trading",
+          "value": "13:00"
+        },
+        "fr": {
+          "title": "Swing Trading",
+          "body": "Stratégies de Swing Trading",
+          "value": "13:00"
+        },
+        "pt": {
+          "title": "Swing Trading",
+          "body": "Estratégias de Swing Trading",
+          "value": "13:00"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "https://www.bullandbear-academy.com/trading-club/",
+    "https://www.bullandbear-academy.com/trading-club-swing-trading/",
+    "https://www.bullandbear-academy.com/trading-club-trading-de-futuros/"
+  ],
+  "observed_on": "2026-12-04"
+}

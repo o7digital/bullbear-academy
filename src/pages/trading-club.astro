@@ -1,10 +1,48 @@
 ---
-import AcademyContent from "../components/AcademyContent.astro";
-import { getLocale, translator, localizePath } from "../i18n/index";
-import Layout from "../layouts/Layout.astro";
-import Session from "../components/Session.astro";
-
-const lang = getLocale(Astro.url.pathname);
-const t = translator(lang);
+import AcademyContent from '../components/AcademyContent.astro';
+import ClubLibrary from '../components/ClubLibrary.astro';
+import ClubCalendar from '../components/ClubCalendar.astro';
+import { getLocale, translator } from '../i18n/index';
+import { clubGroups, clubVideos, clubEvents } from '../data/trading-club';
+import { records } from '../data/content';
+import Layout from '../layouts/Layout.astro';
+import Session from '../components/Session.astro';
+import '../styles/trading-club.css';
+const lang = getLocale(Astro.url.pathname), t = translator(lang);
+const videos=clubVideos(lang),events=clubEvents(lang);
+const identity=records.find(row=>row.id==='trading-club-identity');
+const excludedIds=[...videos.map(row=>row.id),...events.map(row=>row.id),'trading-club-identity','bba-f5bca5949f330901dba2534819b8','bba-b651ad6a443be2caf4d6b4872eb0'];
 ---
-<Layout title="Trading Club — Bull & Bear Academy"><section class="page-hero wrap"><span class="eyebrow">{t("LA COMUNIDAD B&B")}</span><h1>{t("El mercado se mueve.")}<br/><em>{t("Aprendemos juntos.")}</em></h1></section><section class="method section-pad"><div class="wrap"><div class="section-label"><span>{t("03 — TRADING CLUB")}</span><span>{t("LA CONVERSACIÓN CONTINÚA")}</span></div><div class="method-grid"><div><h2>{t("El mercado,")}<br/><em>{t("en perspectiva.")}</em></h2><p>{t("Observa el análisis, haz preguntas y sigue aprendiendo junto a la comunidad.")}</p><a class="button button-light" href={localizePath("/trading-club/", lang)}>{t("Conoce el Trading Club")} <span>↗</span></a></div><div class="club-panel"><span class="eyebrow">{t("ENCUENTROS Y CONTENIDOS")}</span><h3>{t("Análisis.")}<br/>{t("Práctica.")}<br/>{t("Comunidad.")}</h3><a class="text-button" href={localizePath("/aprende-lo-fundamental-del-trading/", lang)}>{t("Explorar los webinars ↗")}</a><p>{t("Consulta la programación vigente con la academia.")}</p></div></div></div></section><section class="section-pad wrap"><div class="section-label"><span>{t("ARCHIVO DE SESIONES")}</span><span>{t("ENCUENTROS ANTERIORES")}</span></div><div class="archive-row"><span>{t("ENERO 2026")}</span><h2>{t("Sesiones de Swing Trading")}</h2><a class="text-button" href="https://www.youtube.com/channel/UC9wnSm8oPpYTOJOyTgS3DWA" target="_blank" rel="noopener noreferrer">{t("Explorar el canal ↗")}</a></div><div class="archive-row"><span>{t("NOVIEMBRE 2025")}</span><h2>{t("Futuros & Swing Trading")}</h2><a class="text-button" href="https://www.youtube.com/channel/UC9wnSm8oPpYTOJOyTgS3DWA" target="_blank" rel="noopener noreferrer">{t("Explorar el canal ↗")}</a></div><p class="catalog-note">{t("Sesiones anteriores. Para conocer las próximas fechas, consulta directamente con la academia.")}</p></section><Session/><AcademyContent section="trading-club"/></Layout>
+<Layout title="Trading Club — Bull & Bear Academy">
+ <section class="club-hero wrap" aria-labelledby="club-title">
+  <div class="club-hero-copy">
+   <span class="eyebrow">{t("LA COMUNIDAD B&B")}</span>
+   <h1 id="club-title">Trading <em>Club.</em></h1>
+   <p class="club-manifesto">{t("El mercado se mueve.")}<br/>{t("Aprendemos juntos.")}</p>
+   <p class="club-lede">{t("Nuestras sesiones y eventos están enfocados a ayudarte a tomar la mejor decisión para tu educación en el trading.")}</p>
+   <a class="text-button" href="#club-sessions">{t("Explorar las sesiones")} <span aria-hidden="true">↘</span></a>
+  </div>
+  <figure class="club-identity">
+   <div class="club-identity-top"><span>BULL & BEAR ACADEMY</span><span>CDMX</span></div>
+   <img data-studio-image={JSON.stringify({collection:'academy_content',id:'trading-club-identity'})} src={identity?.image||'/assets/trading-club/identity.webp'} width="640" height="640" alt="Trading Club · Bull & Bear Academy" fetchpriority="high"/>
+   <figcaption><span>{t("Análisis.")}</span><span>{t("Práctica.")}</span><span>{t("Comunidad.")}</span></figcaption>
+  </figure>
+ </section>
+ <section class="club-programs wrap" aria-labelledby="club-program-title">
+  <div class="section-label"><span>{t("01 — LOS ENCUENTROS")}</span><span>TRADING CLUB</span></div>
+  <div class="club-section-heading"><h2 id="club-program-title">{t("Mejora tus habilidades")}<br/><em>{t("en trading.")}</em></h2><p>{t("Observa el análisis, haz preguntas y sigue aprendiendo junto a la comunidad.")}</p></div>
+  <div class="club-program-grid">
+   {clubGroups.filter(group=>group.id!=='tips').map((group,index)=><article class:list={['club-program',{'club-program-futures':group.id==='futures'}]}>
+    <div class="club-program-meta"><span>0{index+1} <span aria-hidden="true">/</span> {t("ONLINE")}</span><span>{t("ARCHIVO DE SESIONES")}</span></div>
+    <h3>{t(group.title)}</h3><p class="club-program-description">{t(group.description)}</p>
+    <dl><div><dt>{t("Horario publicado")}</dt><dd>{t(group.schedule)}</dd></div><div><dt>{t("Videoteca")}</dt><dd>{videos.filter(video=>video.group===group.id).length} {t("sesiones")}</dd></div></dl>
+    <a class="club-program-link" href={`#club-${group.id}`} data-club-group-link={group.id}>{t("Ver las sesiones")}<span aria-hidden="true">↗</span></a>
+   </article>)}
+  </div>
+  <p class="club-archive-note">{t("Horarios del archivo original. Para conocer las próximas fechas, consulta directamente con la academia.")}</p>
+ </section>
+ <ClubLibrary videos={videos} identity={identity?.image||'/assets/trading-club/identity.webp'}/>
+ <ClubCalendar events={events}/>
+ <Session/>
+ <AcademyContent section="trading-club" excludedIds={excludedIds}/>
+</Layout>
